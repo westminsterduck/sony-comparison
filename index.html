@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E-mount focal length scale</title>
+<style>
+:root{
+  --bg:#f4f2ec;--surface:#fbfaf6;--surface-2:#ebe8df;
+  --text-primary:#1b1f24;--text-secondary:#5f656d;--text-muted:#8a8f96;
+  --border:#dedacf;--border-strong:#b9b4a6;--text-danger:#b3261e;--radius:6px;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#111418;--surface:#181c21;--surface-2:#232830;--text-primary:#e9e6dd;--text-secondary:#9aa0a8;--text-muted:#757b83;--border:#2d333a;--border-strong:#454c55;--text-danger:#f2877f}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;font-weight:600;margin:0 0 4px;line-height:1.2}
+.lead{margin:0 0 18px;color:var(--text-secondary)}
+input,select,button{font:inherit;font-size:14px;color:var(--text-primary);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;min-height:34px}
+button{cursor:pointer}
+button:hover{background:var(--surface-2)}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #1D9E75;outline-offset:2px}
+summary{cursor:pointer}
+svg{display:block}
+svg text{font-family:inherit}
+.lr{display:grid;grid-template-columns:1fr 82px 74px;gap:8px;width:100%;text-align:left;padding:7px 10px;border:0;border-bottom:1px solid var(--border);background:transparent;font-size:14px;border-radius:0;align-items:baseline}
+.lr[aria-pressed="true"]{background:var(--surface-2);font-weight:600}
+.lr span:nth-child(n+2){color:var(--text-secondary);font-size:13px;font-variant-numeric:tabular-nums}
+.rw{display:grid;grid-template-columns:1.3fr 1fr 1fr 30px;gap:8px;padding:8px 0;border-top:1px solid var(--border);font-size:14px;align-items:baseline}
+.rw b{font-weight:600}
+.sm{font-size:13px;color:var(--text-secondary)}
+.x{padding:2px 8px}
+.kc[aria-pressed="true"]{background:var(--text-primary);color:var(--bg);border-color:var(--text-primary)}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:560px){.rw{grid-template-columns:1fr 30px}.rw>span:nth-child(2),.rw>span:nth-child(3){grid-column:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>E-mount focal length scale</h1>
+<p class="lead">Plot lenses on a full-frame scale and see what they become in APS-C mode on the Sony a7C II.</p>
+<div style="padding:0 0 1rem">
+<div id="kitbar" style="margin-bottom:12px">
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">
+<span class="sm">Kits</span><span id="kitchips" style="display:contents"></span><span id="nokits" class="sm">No saved kits yet</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<input id="kn" type="text" placeholder="Kit name" maxlength="40" aria-label="Kit name" style="width:170px">
+<button id="ksave">Save kit</button>
+<button id="kupd">Update kit</button>
+<button id="kdel">Delete kit</button>
+<span id="kmsg" class="sm" role="status"></span>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+<input id="q" type="text" placeholder="Search lenses, e.g. 35 or Tamron" aria-label="Search lenses" style="flex:1;min-width:170px">
+<select id="fb" aria-label="Brand"><option value="">All brands</option></select>
+<select id="ft" aria-label="Type"><option value="">Primes and zooms</option><option value="p">Primes</option><option value="z">Zooms</option></select>
+<select id="fa" aria-label="Aperture"><option value="99">Any aperture</option><option value="1.4">f/1.4 or faster</option><option value="2">f/2 or faster</option><option value="2.8">f/2.8 or faster</option><option value="4">f/4 or faster</option></select>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><span class="sm" id="cnt"></span><span class="sm">Tap a lens to add or remove it</span></div>
+<div id="list" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px"></div>
+<details style="margin-bottom:12px"><summary style="font-size:14px">Add a lens that isn't listed</summary>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center">
+<input id="cn" type="text" placeholder="Name (optional)" style="width:150px">
+<input id="c1" type="number" placeholder="From mm" style="width:90px">
+<input id="c2" type="number" placeholder="To mm (zoom)" style="width:110px">
+<input id="c3" type="number" step="0.1" placeholder="Max f/" style="width:80px">
+<input id="c4" type="number" step="0.1" placeholder="f/ at long end" style="width:110px">
+<input id="c5" type="number" placeholder="Diameter mm" style="width:110px"><input id="c6" type="number" placeholder="Length mm" style="width:100px"><input id="c7" type="number" placeholder="Weight g" style="width:90px">
+<button id="cb">Add</button></div>
+<div id="err" class="sm" style="color:var(--text-danger);min-height:18px;margin-top:4px"></div></details>
+<div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:6px">
+<label for="crop" class="sm">Crop factor</label>
+<select id="crop"><option value="1.5">1.5× Sony APS-C</option></select>
+<button id="clr">Clear all</button></div>
+<svg id="sc" viewBox="0 0 700 330" width="100%" role="img" aria-label="Focal length scale"></svg>
+<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin:6px 0 10px">
+<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#BA7517;margin-right:6px"></span>Full frame: focal length and true max aperture</span>
+<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1D9E75;margin-right:6px"></span>APS-C mode: equivalent focal length and equivalent aperture for depth of field</span><span>The scale zooms to fit your lenses with about 20mm of margin each side, and shows 8–400mm when empty.</span></div>
+<div id="szw" hidden style="margin:4px 0 14px">
+<h2 style="font-size:17px;font-weight:600;margin:6px 0 2px">Size comparison</h2>
+<p class="sm" style="margin:0 0 6px">Side view at the same scale, mount at the bottom, lenses at minimum length. Zooms grow when extended. Sizes are manufacturer figures from spec tables; a ~ marks figures I could not check against a spec sheet.</p>
+<div style="overflow-x:auto"><svg id="sz" role="img" aria-label="Lens size comparison"></svg></div><p id="szn" class="sm" style="margin:6px 0 0"></p></div>
+<div id="rows"></div>
+<p class="sm" style="margin:12px 0 0">Specs compiled from public lens lists and manufacturer announcements. Native APS-C lenses are not listed; the scale still shows what full-frame lenses become in APS-C mode. Third-party lists (Viltrox, Samyang, Voigtlander, Laowa) are not exhaustive. Check the manufacturer before buying.</p>
+</div>
+</main>
+<script>
+var DB=[["Sony", "FE 14mm F1.8 GM", 14, 14, 1.8, 1.8, "F"],
+["Sony", "FE 16mm F1.8 G", 16, 16, 1.8, 1.8, "F"],
+["Sony", "FE 20mm F1.8 G", 20, 20, 1.8, 1.8, "F"],
+["Sony", "FE 24mm F1.4 GM", 24, 24, 1.4, 1.4, "F"],
+["Sony", "FE 24mm F2.8 G", 24, 24, 2.8, 2.8, "F"],
+["Sony", "FE 35mm F1.4 GM", 35, 35, 1.4, 1.4, "F"],
+["Sony", "FE 35mm F1.8", 35, 35, 1.8, 1.8, "F"],
+["Sony", "FE 40mm F2.5 G", 40, 40, 2.5, 2.5, "F"],
+["Sony", "FE 50mm F1.2 GM", 50, 50, 1.2, 1.2, "F"],
+["Sony", "FE 50mm F1.4 GM", 50, 50, 1.4, 1.4, "F"],
+["Sony", "FE 50mm F1.8", 50, 50, 1.8, 1.8, "F"],
+["Sony", "FE 50mm F2.5 G", 50, 50, 2.5, 2.5, "F"],
+["Sony", "FE 85mm F1.4 GM II", 85, 85, 1.4, 1.4, "F"],
+["Sony", "FE 85mm F1.8", 85, 85, 1.8, 1.8, "F"],
+["Sony", "FE 90mm F2.8 Macro G OSS", 90, 90, 2.8, 2.8, "F"],
+["Sony", "FE 100mm F2.8 STF GM OSS", 100, 100, 2.8, 2.8, "F"],
+["Sony", "FE 135mm F1.8 GM", 135, 135, 1.8, 1.8, "F"],
+["Sony", "FE 300mm F2.8 GM OSS", 300, 300, 2.8, 2.8, "F"],
+["Sony", "FE 400mm F2.8 GM OSS", 400, 400, 2.8, 2.8, "F"],
+["Sony", "FE 600mm F4 GM OSS", 600, 600, 4, 4, "F"],
+["Sony", "FE 8-14mm F3.5 G Fisheye", 8, 14, 3.5, 3.5, "F"],
+["Sony", "FE 12-24mm F2.8 GM", 12, 24, 2.8, 2.8, "F"],
+["Sony", "FE 12-24mm F4 G", 12, 24, 4, 4, "F"],
+["Sony", "FE 16-25mm F2.8 G", 16, 25, 2.8, 2.8, "F"],
+["Sony", "FE 16-35mm F2.8 GM II", 16, 35, 2.8, 2.8, "F"],
+["Sony", "FE PZ 16-35mm F4 G", 16, 35, 4, 4, "F"],
+["Sony", "FE 20-70mm F4 G", 20, 70, 4, 4, "F"],
+["Sony", "FE 24-50mm F2.8 G", 24, 50, 2.8, 2.8, "F"],
+["Sony", "FE 24-70mm F2.8 GM II", 24, 70, 2.8, 2.8, "F"],
+["Sony", "FE 24-105mm F4 G OSS", 24, 105, 4, 4, "F"],
+["Sony", "FE 24-240mm F3.5-6.3 OSS", 24, 240, 3.5, 6.3, "F"],
+["Sony", "FE 28-70mm F3.5-5.6 OSS", 28, 70, 3.5, 5.6, "F"],
+["Sony", "FE 50-150mm F2 GM", 50, 150, 2, 2, "F"],
+["Sony", "FE 70-200mm F2.8 GM II", 70, 200, 2.8, 2.8, "F"],
+["Sony", "FE 70-200mm F4 Macro G OSS II", 70, 200, 4, 4, "F"],
+["Sony", "FE 70-300mm F4.5-5.6 G OSS", 70, 300, 4.5, 5.6, "F"],
+["Sony", "FE 100-400mm F4.5-5.6 GM OSS", 100, 400, 4.5, 5.6, "F"],
+["Sony", "FE 200-600mm F5.6-6.3 G OSS", 200, 600, 5.6, 6.3, "F"],
+["Sony", "FE 400-800mm F6.3-8 G OSS", 400, 800, 6.3, 8, "F"],
+["Tamron", "20mm F2.8 Di III OSD", 20, 20, 2.8, 2.8, "F"],
+["Tamron", "24mm F2.8 Di III OSD", 24, 24, 2.8, 2.8, "F"],
+["Tamron", "35mm F2.8 Di III OSD", 35, 35, 2.8, 2.8, "F"],
+["Tamron", "17-28mm F2.8 Di III RXD", 17, 28, 2.8, 2.8, "F"],
+["Tamron", "17-50mm F4 Di III VXD", 17, 50, 4, 4, "F"],
+["Tamron", "20-40mm F2.8 Di III VXD", 20, 40, 2.8, 2.8, "F"],
+["Tamron", "28-75mm F2.8 Di III VXD G2", 28, 75, 2.8, 2.8, "F"],
+["Tamron", "35-150mm F2-2.8 Di III VXD", 35, 150, 2, 2.8, "F"],
+["Tamron", "28-200mm F2.8-5.6 Di III RXD", 28, 200, 2.8, 5.6, "F"],
+["Tamron", "28-300mm F4-7.1 Di III VC VXD", 28, 300, 4, 7.1, "F"],
+["Tamron", "70-180mm F2.8 Di III VC VXD G2", 70, 180, 2.8, 2.8, "F"],
+["Tamron", "70-300mm F4.5-6.3 Di III RXD", 70, 300, 4.5, 6.3, "F"],
+["Tamron", "50-400mm F4.5-6.3 Di III VC VXD", 50, 400, 4.5, 6.3, "F"],
+["Tamron", "150-500mm F5-6.7 Di III VC VXD", 150, 500, 5, 6.7, "F"],
+["Sigma", "14mm F1.4 DG DN Art", 14, 14, 1.4, 1.4, "F"],
+["Sigma", "20mm F2 DG DN Contemporary", 20, 20, 2, 2, "F"],
+["Sigma", "24mm F1.4 DG DN Art", 24, 24, 1.4, 1.4, "F"],
+["Sigma", "24mm F2 DG DN Contemporary", 24, 24, 2, 2, "F"],
+["Sigma", "35mm F1.4 DG DN Art", 35, 35, 1.4, 1.4, "F"],
+["Sigma", "35mm F2 DG DN Contemporary", 35, 35, 2, 2, "F"],
+["Sigma", "50mm F1.4 DG DN Art", 50, 50, 1.4, 1.4, "F"],
+["Sigma", "65mm F2 DG DN Contemporary", 65, 65, 2, 2, "F"],
+["Sigma", "85mm F1.4 DG DN Art", 85, 85, 1.4, 1.4, "F"],
+["Sigma", "90mm F2.8 DG DN Contemporary", 90, 90, 2.8, 2.8, "F"],
+["Sigma", "105mm F2.8 DG DN Macro Art", 105, 105, 2.8, 2.8, "F"],
+["Sigma", "16-28mm F2.8 DG DN Contemporary", 16, 28, 2.8, 2.8, "F"],
+["Sigma", "20-60mm F2.8-4 DG Contemporary", 20, 60, 2.8, 4, "F"],
+["Sigma", "24-70mm F2.8 DG DN Art", 24, 70, 2.8, 2.8, "F"],
+["Sigma", "28-70mm F2.8 DG DN Contemporary", 28, 70, 2.8, 2.8, "F"],
+["Sigma", "20-200mm F3.5-6.3 DG Contemporary", 20, 200, 3.5, 6.3, "F"],
+["Sigma", "70-200mm F2.8 DG DN OS Sports", 70, 200, 2.8, 2.8, "F"],
+["Sigma", "100-400mm F5-6.3 DG DN OS Contemporary", 100, 400, 5, 6.3, "F"],
+["Sigma", "150-600mm F5-6.3 DG DN OS Sports", 150, 600, 5, 6.3, "F"],
+["Sigma", "60-600mm F4.5-6.3 DG DN OS Sports", 60, 600, 4.5, 6.3, "F"],
+["Viltrox", "AF 16mm F1.8 FE", 16, 16, 1.8, 1.8, "F"],
+["Viltrox", "AF 85mm F1.8 II FE", 85, 85, 1.8, 1.8, "F"],
+["Samyang", "AF 35mm F1.8 FE", 35, 35, 1.8, 1.8, "F"],
+["Samyang", "AF 75mm F1.8 FE", 75, 75, 1.8, 1.8, "F"],
+["Sony", "FE 28-70mm F2 GM", 28, 70, 2, 2, "F"],
+["Sony", "FE PZ 28-135mm F4 G OSS", 28, 135, 4, 4, "F"],
+["Sony", "FE 16-35mm F2.8 GM", 16, 35, 2.8, 2.8, "F"],
+["Sony", "FE 16-35mm F4 ZA OSS", 16, 35, 4, 4, "F"],
+["Sony", "FE 24-70mm F2.8 GM", 24, 70, 2.8, 2.8, "F"],
+["Sony", "FE 24-70mm F4 ZA OSS", 24, 70, 4, 4, "F"],
+["Sony", "FE 70-200mm F2.8 GM OSS", 70, 200, 2.8, 2.8, "F"],
+["Sony", "FE 70-200mm F4 G OSS", 70, 200, 4, 4, "F"],
+["Sony", "FE 28mm F2", 28, 28, 2, 2, "F"],
+["Sony", "FE 35mm F1.4 ZA", 35, 35, 1.4, 1.4, "F"],
+["Sony", "FE 35mm F2.8 ZA", 35, 35, 2.8, 2.8, "F"],
+["Sony", "FE 50mm F1.4 ZA", 50, 50, 1.4, 1.4, "F"],
+["Sony", "FE 50mm F2.8 Macro", 50, 50, 2.8, 2.8, "F"],
+["Sony", "FE 55mm F1.8 ZA", 55, 55, 1.8, 1.8, "F"],
+["Sony", "FE 85mm F1.4 GM", 85, 85, 1.4, 1.4, "F"],
+["Tamron", "16-30mm F2.8 Di III VXD G2", 16, 30, 2.8, 2.8, "F"],
+["Tamron", "25-200mm F2.8-5.6 Di III VC VXD G2", 25, 200, 2.8, 5.6, "F"],
+["Tamron", "35-100mm F2.8 Di III VXD", 35, 100, 2.8, 2.8, "F"],
+["Tamron", "90mm F2.8 Di III Macro VXD", 90, 90, 2.8, 2.8, "F"],
+["Sigma", "14-24mm F2.8 DG DN Art", 14, 24, 2.8, 2.8, "F"],
+["Sigma", "15mm F1.4 DG DN Diagonal Fisheye Art", 15, 15, 1.4, 1.4, "F"],
+["Sigma", "17mm F4 DG DN Contemporary", 17, 17, 4, 4, "F"],
+["Sigma", "20mm F1.4 DG DN Art", 20, 20, 1.4, 1.4, "F"],
+["Sigma", "24-70mm F2.8 DG DN II Art", 24, 70, 2.8, 2.8, "F"],
+["Sigma", "28-45mm F1.8 DG DN Art", 28, 45, 1.8, 1.8, "F"],
+["Sigma", "28-105mm F2.8 DG DN Art", 28, 105, 2.8, 2.8, "F"],
+["Sigma", "35mm F1.2 DG DN Art", 35, 35, 1.2, 1.2, "F"],
+["Sigma", "40mm F1.4 DG HSM Art", 40, 40, 1.4, 1.4, "F"],
+["Sigma", "45mm F2.8 DG DN Contemporary", 45, 45, 2.8, 2.8, "F"],
+["Sigma", "50mm F1.2 DG DN Art", 50, 50, 1.2, 1.2, "F"],
+["Sigma", "85mm F1.2 DG Art", 85, 85, 1.2, 1.2, "F"],
+["Sigma", "135mm F1.4 DG Art", 135, 135, 1.4, 1.4, "F"],
+["Sigma", "500mm F5.6 DG DN OS Sports", 500, 500, 5.6, 5.6, "F"],
+["Zeiss", "Batis 18mm F2.8", 18, 18, 2.8, 2.8, "F"],
+["Zeiss", "Batis 25mm F2", 25, 25, 2, 2, "F"],
+["Zeiss", "Batis 40mm F2 CF", 40, 40, 2, 2, "F"],
+["Zeiss", "Batis 85mm F1.8", 85, 85, 1.8, 1.8, "F"],
+["Zeiss", "Batis 135mm F2.8", 135, 135, 2.8, 2.8, "F"],
+["Voigtlander", "10mm F5.6 Hyper Wide-Heliar (manual)", 10, 10, 5.6, 5.6, "F"],
+["Voigtlander", "15mm F4.5 Super Wide-Heliar III (manual)", 15, 15, 4.5, 4.5, "F"],
+["Voigtlander", "21mm F3.5 Color-Skopar (manual)", 21, 21, 3.5, 3.5, "F"],
+["Voigtlander", "35mm F2 APO-Lanthar", 35, 35, 2, 2, "F"],
+["Voigtlander", "40mm F1.2 Nokton (manual)", 40, 40, 1.2, 1.2, "F"],
+["Voigtlander", "50mm F2 APO-Lanthar", 50, 50, 2, 2, "F"],
+["Voigtlander", "65mm F2 Macro APO-Lanthar", 65, 65, 2, 2, "F"],
+["Laowa", "10-18mm F4.5-5.6 FE Zoom (manual)", 10, 18, 4.5, 5.6, "F"],
+["Laowa", "12mm F2.8 Zero-D (manual)", 12, 12, 2.8, 2.8, "F"],
+["Laowa", "15mm F2 Zero-D (manual)", 15, 15, 2, 2, "F"],
+["Viltrox", "AF 20mm F2.8 FE", 20, 20, 2.8, 2.8, "F"],
+["Viltrox", "AF 24mm F1.8 FE", 24, 24, 1.8, 1.8, "F"],
+["Viltrox", "AF 28mm F1.8 FE", 28, 28, 1.8, 1.8, "F"],
+["Viltrox", "AF 35mm F1.8 FE", 35, 35, 1.8, 1.8, "F"],
+["Viltrox", "AF 40mm F2.5 FE", 40, 40, 2.5, 2.5, "F"],
+["Viltrox", "AF 50mm F1.8 FE", 50, 50, 1.8, 1.8, "F"],
+["Viltrox", "AF 135mm F1.8 LAB FE", 135, 135, 1.8, 1.8, "F"],
+["Samyang", "AF 14mm F2.8 FE", 14, 14, 2.8, 2.8, "F"],
+["Samyang", "AF 18mm F2.8 FE", 18, 18, 2.8, 2.8, "F"],
+["Samyang", "AF 24mm F1.8 FE", 24, 24, 1.8, 1.8, "F"],
+["Samyang", "AF 35mm F1.4 II FE", 35, 35, 1.4, 1.4, "F"],
+["Samyang", "AF 45mm F1.8 FE", 45, 45, 1.8, 1.8, "F"],
+["Samyang", "AF 50mm F1.4 II FE", 50, 50, 1.4, 1.4, "F"],
+["Samyang", "AF 85mm F1.4 II FE", 85, 85, 1.4, 1.4, "F"],
+["Samyang", "AF 24-70mm F2.8 FE", 24, 70, 2.8, 2.8, "F"],
+["Samyang", "AF 35-150mm F2-2.8 FE", 35, 150, 2, 2.8, "F"],
+["Sigma", "24mm F3.5 DG DN Contemporary", 24, 24, 3.5, 3.5, "F"],
+["Sigma", "35mm F1.2 DG II Art", 35, 35, 1.2, 1.2, "F"],
+["Sigma", "35mm F1.4 DG II Art", 35, 35, 1.4, 1.4, "F"],
+["Sigma", "50mm F2 DG DN Contemporary", 50, 50, 2, 2, "F"],
+["Sigma", "70mm F2.8 DG Macro Art", 70, 70, 2.8, 2.8, "F"],
+["Sigma", "200mm F2 DG OS Sports", 200, 200, 2, 2, "F"],
+["Sigma", "300-600mm F4 DG OS Sports", 300, 600, 4, 4, "F"],
+["Tamron", "12-20mm F2.8 Di III VXD", 12, 20, 2.8, 2.8, "F"],
+["Tamron", "50-300mm F4.5-6.3 Di III VC VXD", 50, 300, 4.5, 6.3, "F"],
+["Viltrox", "AF 14mm F4 Air FE", 14, 14, 4, 4, "F"],
+["Viltrox", "AF 50mm F2 Air FE", 50, 50, 2, 2, "F"],
+["Viltrox", "AF 35mm F1.2 LAB FE", 35, 35, 1.2, 1.2, "F"],
+["Viltrox", "AF 50mm F1.4 Pro FE", 50, 50, 1.4, 1.4, "F"],
+["Viltrox", "AF 85mm F1.4 Pro FE", 85, 85, 1.4, 1.4, "F"],
+["Viltrox", "AF 85mm F2 EVO FE", 85, 85, 2, 2, "F"],
+["Sirui", "Aurora 85mm F1.4", 85, 85, 1.4, 1.4, "F"],
+["Thypoch", "Voyager AF 24-50mm F2.8", 24, 50, 2.8, 2.8, "F"],
+["Canon FD", "28mm F2.8 S.S.C. (breech-lock)", 28, 28, 2.8, 2.8, "F"],
+["Canon FD", "28mm F2 S.S.C. (breech-lock)", 28, 28, 2, 2, "F"],
+["Canon FD", "50mm F1.4 S.S.C. (breech-lock)", 50, 50, 1.4, 1.4, "F"],
+["Canon FD", "50mm F1.8 S.C. (breech-lock)", 50, 50, 1.8, 1.8, "F"],
+["Canon FD", "100mm F2.8 S.S.C. (breech-lock)", 100, 100, 2.8, 2.8, "F"],
+["Samyang", "AF 14-24mm F2.8 FE", 14, 24, 2.8, 2.8, "F"],
+["Sony", "FE 28-60mm F4-5.6", 28, 60, 4, 5.6, "F"],
+["Tamron", "28-75mm F2.8 Di III RXD", 28, 75, 2.8, 2.8, "F"],
+["Tamron", "70-180mm F2.8 Di III VXD", 70, 180, 2.8, 2.8, "F"],
+["Sigma", "105mm F1.4 DG HSM Art", 105, 105, 1.4, 1.4, "F"],
+["7Artisans", "AF 85mm F1.8 FE", 85, 85, 1.8, 1.8, "F"],
+["Meike", "AF 85mm F1.8 Pro FE", 85, 85, 1.8, 1.8, "F"],
+["Meike", "AF 85mm F1.4 STM FE", 85, 85, 1.4, 1.4, "F"],
+["Yongnuo", "YN85mm F1.8S DF DSM", 85, 85, 1.8, 1.8, "F"],
+["Tokina", "atx-m 85mm F1.8 FE", 85, 85, 1.8, 1.8, "F"],
+["AstrHori", "AF 85mm F1.8 II FE", 85, 85, 1.8, 1.8, "F"],
+["Meike", "AF 85mm F1.4 II FE", 85, 85, 1.4, 1.4, "F"]];
+var SZ={
+"Sony FE 35mm F1.8":[65.6, 73, 280, 0],
+"Sony FE 24mm F1.4 GM":[75.4, 92.4, 445, 0],
+"Sony FE 24-70mm F2.8 GM":[87.6, 136, 886, 0],
+"Sony FE 70-200mm F2.8 GM OSS":[88, 200, 1480, 0],
+"Sony FE 70-200mm F4 G OSS":[80, 175, 840, 0],
+"Sony FE 24-50mm F2.8 G":[74.8, 92.3, 440, 0],
+"Sony FE 12-24mm F4 G":[87, 117, 565, 0],
+"Sony FE 16-35mm F2.8 GM":[89, 122, 680, 0],
+"Sony FE 16-35mm F4 ZA OSS":[78, 99, 518, 0],
+"Sony FE 24-70mm F4 ZA OSS":[73, 95, 426, 0],
+"Sony FE 24-105mm F4 G OSS":[83, 113, 663, 0],
+"Sony FE 24-240mm F3.5-6.3 OSS":[81, 119, 780, 0],
+"Sony FE 28-70mm F3.5-5.6 OSS":[73, 83, 295, 0],
+"Sony FE 28mm F2":[64, 60, 200, 0],
+"Sony FE 35mm F1.4 ZA":[79, 112, 630, 0],
+"Sony FE 35mm F2.8 ZA":[62, 37, 120, 0],
+"Sony FE 50mm F1.4 ZA":[84, 108, 778, 0],
+"Sony FE 50mm F1.8":[68.6, 59.5, 186, 0],
+"Sony FE 50mm F2.8 Macro":[71, 71, 236, 0],
+"Sony FE 55mm F1.8 ZA":[64, 71, 281, 0],
+"Sony FE 85mm F1.4 GM":[90, 108, 820, 0],
+"Sony FE 85mm F1.8":[78, 82, 371, 0],
+"Sony FE 90mm F2.8 Macro G OSS":[79, 131, 602, 0],
+"Sony FE 100mm F2.8 STF GM OSS":[85, 118, 700, 0],
+"Sony FE 135mm F1.8 GM":[90, 127, 950, 0],
+"Sony FE 100-400mm F4.5-5.6 GM OSS":[94, 205, 1395, 0],
+"Sony FE 200-600mm F5.6-6.3 G OSS":[112, 318, 2115, 0],
+"Sony FE 70-300mm F4.5-5.6 G OSS":[84, 144, 854, 0],
+"Sony FE 400mm F2.8 GM OSS":[158, 359, 2895, 0],
+"Sony FE 600mm F4 GM OSS":[164, 449, 3040, 0],
+"Sony FE 28-70mm F2 GM":[92.9, 139.8, 918, 0],
+"Sony FE PZ 28-135mm F4 G OSS":[105, 163, 1215, 0],
+"Sony FE 14mm F1.8 GM":[83.5, 99.8, 460, 1],
+"Sony FE 20mm F1.8 G":[73, 82, 373, 1],
+"Sony FE 24mm F2.8 G":[68, 45, 162, 1],
+"Sony FE 40mm F2.5 G":[68, 45, 173, 1],
+"Sony FE 50mm F2.5 G":[68, 45, 174, 1],
+"Sony FE 35mm F1.4 GM":[76, 96, 524, 1],
+"Sony FE 50mm F1.4 GM":[76, 96, 516, 1],
+"Sony FE 50mm F1.2 GM":[87, 108, 778, 1],
+"Sony FE 16-35mm F2.8 GM II":[87.8, 112.9, 547, 1],
+"Sony FE 24-70mm F2.8 GM II":[87.8, 119.9, 695, 1],
+"Sony FE 70-200mm F2.8 GM II":[88, 199, 1045, 1],
+"Sony FE 12-24mm F2.8 GM":[97.6, 137, 847, 1],
+"Tamron 20mm F2.8 Di III OSD":[73, 64, 220, 0],
+"Tamron 24mm F2.8 Di III OSD":[73, 64, 215, 0],
+"Tamron 35mm F2.8 Di III OSD":[73, 64, 210, 0],
+"Tamron 90mm F2.8 Di III Macro VXD":[79.2, 126.5, 630, 0],
+"Tamron 16-30mm F2.8 Di III VXD G2":[74.8, 101.8, 440, 0],
+"Tamron 17-28mm F2.8 Di III RXD":[73, 99, 420, 0],
+"Tamron 17-50mm F4 Di III VXD":[74.8, 114.4, 460, 0],
+"Tamron 20-40mm F2.8 Di III VXD":[74.4, 85.5, 365, 0],
+"Tamron 25-200mm F2.8-5.6 Di III VC VXD G2":[76.2, 121.5, 575, 0],
+"Tamron 28-75mm F2.8 Di III VXD G2":[75.8, 117.6, 540, 0],
+"Tamron 28-200mm F2.8-5.6 Di III RXD":[74, 117, 575, 0],
+"Tamron 28-300mm F4-7.1 Di III VC VXD":[77, 126, 610, 0],
+"Tamron 35-100mm F2.8 Di III VXD":[80.6, 119.2, 565, 0],
+"Tamron 35-150mm F2-2.8 Di III VXD":[89.2, 158, 1165, 0],
+"Tamron 70-180mm F2.8 Di III VC VXD G2":[83, 156.5, 855, 0],
+"Tamron 70-300mm F4.5-6.3 Di III RXD":[77, 148, 545, 0],
+"Tamron 50-300mm F4.5-6.3 Di III VC VXD":[78, 150, 665, 0],
+"Tamron 50-400mm F4.5-6.3 Di III VC VXD":[77, 183.4, 1155, 0],
+"Tamron 150-500mm F5-6.7 Di III VC VXD":[93, 209.6, 1725, 0],
+"Tamron 12-20mm F2.8 Di III VXD":[90, 119.3, 570, 0],
+"Sigma 14mm F1.4 DG DN Art":[101.4, 151.9, 1160, 0],
+"Sigma 15mm F1.4 DG DN Diagonal Fisheye Art":[104, 159.9, 1360, 0],
+"Sigma 17mm F4 DG DN Contemporary":[64, 50.8, 220, 0],
+"Sigma 20mm F1.4 DG DN Art":[87.8, 113.2, 630, 0],
+"Sigma 20mm F2 DG DN Contemporary":[70, 74.4, 370, 0],
+"Sigma 24mm F1.4 DG DN Art":[75.7, 97.5, 510, 0],
+"Sigma 24mm F2 DG DN Contemporary":[70, 74, 360, 0],
+"Sigma 24mm F3.5 DG DN Contemporary":[64, 50.8, 230, 0],
+"Sigma 35mm F1.2 DG DN Art":[87.8, 138.2, 1080, 0],
+"Sigma 35mm F1.2 DG II Art":[81, 111.4, 750, 0],
+"Sigma 35mm F1.4 DG DN Art":[75.5, 111.5, 640, 0],
+"Sigma 35mm F1.4 DG II Art":[73, 96, 525, 0],
+"Sigma 35mm F2 DG DN Contemporary":[70, 67.4, 325, 0],
+"Sigma 45mm F2.8 DG DN Contemporary":[64, 48.2, 230, 0],
+"Sigma 50mm F1.2 DG DN Art":[81, 110.8, 740, 0],
+"Sigma 50mm F1.4 DG DN Art":[78.2, 111.5, 660, 0],
+"Sigma 50mm F2 DG DN Contemporary":[70, 70, 345, 0],
+"Sigma 65mm F2 DG DN Contemporary":[72, 76.7, 405, 0],
+"Sigma 70mm F2.8 DG Macro Art":[70.8, 131.8, 570, 0],
+"Sigma 85mm F1.2 DG Art":[87.2, 121.7, 905, 0],
+"Sigma 85mm F1.4 DG DN Art":[82.8, 96.1, 625, 0],
+"Sigma 90mm F2.8 DG DN Contemporary":[64, 61.7, 295, 0],
+"Sigma 105mm F2.8 DG DN Macro Art":[74, 135.6, 710, 0],
+"Sigma 135mm F1.4 DG Art":[111.7, 137.5, 1420, 0],
+"Sigma 200mm F2 DG OS Sports":[118.9, 203, 1800, 0],
+"Sigma 500mm F5.6 DG DN OS Sports":[107.6, 236.6, 1365, 0],
+"Sigma 14-24mm F2.8 DG DN Art":[85, 133, 795, 0],
+"Sigma 16-28mm F2.8 DG DN Contemporary":[77.2, 102.6, 450, 0],
+"Sigma 20-60mm F2.8-4 DG Contemporary":[72.2, 88, 375, 0],
+"Sigma 20-200mm F3.5-6.3 DG Contemporary":[77.2, 117.5, 540, 0],
+"Sigma 24-70mm F2.8 DG DN Art":[87.8, 124.9, 830, 0],
+"Sigma 24-70mm F2.8 DG DN II Art":[87.8, 122.2, 735, 0],
+"Sigma 28-45mm F1.8 DG DN Art":[87.8, 153.4, 950, 0],
+"Sigma 28-70mm F2.8 DG DN Contemporary":[72.2, 103.5, 470, 0],
+"Sigma 28-105mm F2.8 DG DN Art":[87.8, 159.9, 990, 0],
+"Sigma 60-600mm F4.5-6.3 DG DN OS Sports":[119.4, 281.2, 2485, 0],
+"Sigma 70-200mm F2.8 DG DN OS Sports":[90.6, 207, 1335, 0],
+"Sigma 100-400mm F5-6.3 DG DN OS Contemporary":[86, 199.2, 1140, 0],
+"Sigma 150-600mm F5-6.3 DG DN OS Sports":[109.4, 265.6, 2100, 0],
+"Sigma 300-600mm F4 DG OS Sports":[167, 469.9, 3970, 0],
+"Zeiss Batis 18mm F2.8":[78, 95, 330, 0],
+"Zeiss Batis 25mm F2":[81, 78, 335, 0],
+"Zeiss Batis 40mm F2 CF":[91, 93, 361, 0],
+"Zeiss Batis 85mm F1.8":[81, 92, 452, 0],
+"Zeiss Batis 135mm F2.8":[81, 120, 614, 0],
+"Voigtlander 10mm F5.6 Hyper Wide-Heliar (manual)":[68, 74, 371, 0],
+"Voigtlander 15mm F4.5 Super Wide-Heliar III (manual)":[66, 68, 294, 0],
+"Voigtlander 21mm F3.5 Color-Skopar (manual)":[63, 40, 230, 0],
+"Voigtlander 40mm F1.2 Nokton (manual)":[70, 59, 420, 0],
+"Voigtlander 65mm F2 Macro APO-Lanthar":[78, 91, 625, 0],
+"Laowa 10-18mm F4.5-5.6 FE Zoom (manual)":[70, 91, 496, 0],
+"Laowa 12mm F2.8 Zero-D (manual)":[75, 83, 609, 0],
+"Laowa 15mm F2 Zero-D (manual)":[66, 82, 500, 0],
+"Viltrox AF 16mm F1.8 FE":[85, 103, 560, 0],
+"Viltrox AF 20mm F2.8 FE":[65, 59.5, 157, 0],
+"Viltrox AF 24mm F1.8 FE":[70, 85, 340, 0],
+"Viltrox AF 28mm F1.8 FE":[70, 88.2, 367, 0],
+"Viltrox AF 35mm F1.8 FE":[70, 88.2, 340, 0],
+"Viltrox AF 40mm F2.5 FE":[65, 59.5, 167, 0],
+"Viltrox AF 50mm F1.8 FE":[70, 88.2, 390, 0],
+"Viltrox AF 85mm F1.8 II FE":[80, 92, 484, 0],
+"Viltrox AF 135mm F1.8 LAB FE":[93, 145.7, 1235, 0],
+"Viltrox AF 14mm F4 Air FE":[65, 56.4, 170, 0],
+"Viltrox AF 50mm F2 Air FE":[65, 56.5, 205, 0],
+"Viltrox AF 35mm F1.2 LAB FE":[89.2, 121.8, 910, 0],
+"Viltrox AF 50mm F1.4 Pro FE":[84.5, 111, 800, 0],
+"Viltrox AF 85mm F1.4 Pro FE":[84.5, 108.5, 800, 0],
+"Viltrox AF 85mm F2 EVO FE":[69, 76, 340, 0],
+"Samyang AF 14mm F2.8 FE":[86, 97.5, 500, 0],
+"Samyang AF 18mm F2.8 FE":[63.5, 60.5, 145, 0],
+"Samyang AF 24mm F1.8 FE":[65, 71.5, 230, 0],
+"Samyang AF 35mm F1.4 II FE":[75, 115, 659, 0],
+"Samyang AF 35mm F1.8 FE":[65, 63.5, 210, 0],
+"Samyang AF 45mm F1.8 FE":[61.8, 56.1, 162, 0],
+"Samyang AF 50mm F1.4 II FE":[80.1, 88.9, 420, 0],
+"Samyang AF 75mm F1.8 FE":[65, 69, 230, 0],
+"Samyang AF 85mm F1.4 II FE":[83.4, 99.5, 509, 0],
+"Samyang AF 24-70mm F2.8 FE":[88, 128.5, 1027, 0],
+"Samyang AF 35-150mm F2-2.8 FE":[92.8, 157.4, 1224, 0],
+"Samyang AF 14-24mm F2.8 FE":[84, 98.6, 445, 0],
+"Sirui Aurora 85mm F1.4":[80.3, 102, 540, 0],
+"Thypoch Voyager AF 24-50mm F2.8":[70, 92.8, 432, 0],
+"Canon FD 28mm F2.8 S.S.C. (breech-lock)":[64, 49, 280, 0, 24],
+"Canon FD 28mm F2 S.S.C. (breech-lock)":[67, 63, 343, 0, 24],
+"Canon FD 50mm F1.4 S.S.C. (breech-lock)":[66, 49, 370, 0, 24],
+"Canon FD 50mm F1.8 S.C. (breech-lock)":[65, 44.5, 305, 0, 24],
+"Canon FD 100mm F2.8 S.S.C. (breech-lock)":[70, 67, 358, 0, 24],
+"Sony FE 20-70mm F4 G":[78.8, 99, 488, 0],
+"Sony FE 16mm F1.8 G":[73.8, 75, 304, 0],
+"Sony FE 85mm F1.4 GM II":[84.7, 107.3, 642, 0],
+"Sony FE 50-150mm F2 GM":[102.8, 200, 1340, 0],
+"Sony FE 16-25mm F2.8 G":[74.8, 91.4, 409, 0],
+"Sony FE PZ 16-35mm F4 G":[80.5, 88.1, 353, 0],
+"Sony FE 70-200mm F4 Macro G OSS II":[82.2, 149, 794, 0],
+"Sony FE 400-800mm F6.3-8 G OSS":[119.8, 346, 2475, 0],
+"Sony FE 300mm F2.8 GM OSS":[124, 265, 1470, 0],
+"Sony FE 8-14mm F3.5 G Fisheye":[63.1, 82.8, 314, 0],
+"Sigma 40mm F1.4 DG HSM Art":[87.8, 157, 1260, 0],
+"Voigtlander 35mm F2 APO-Lanthar":[62.6, 67.3, 352, 0],
+"Voigtlander 50mm F2 APO-Lanthar":[62.6, 61.3, 364, 0],
+"Sony FE 28-60mm F4-5.6":[66.6, 45, 167, 0],
+"Tamron 28-75mm F2.8 Di III RXD":[73, 117.8, 550, 1],
+"Tamron 70-180mm F2.8 Di III VXD":[81, 149, 810, 1],
+"Sigma 105mm F1.4 DG HSM Art":[115.9, 131.5, 1645, 1],
+"7Artisans AF 85mm F1.8 FE":[72, 96, 437, 0],
+"Meike AF 85mm F1.4 II FE":[85, 110, 648, 0]};
+var sel=[],crop=1.5;
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+var lsOK=lsSet("fls_test",1);
+var kits=lsGet("fls_kits",{}),customs=lsGet("fls_custom",[]),active=null,knote="",delArm=false,delTimer=null;
+customs.forEach(function(c){DB.push(c.row);if(c.sz)SZ[c.row[0]+" "+c.row[1]]=c.sz});
+function lk(i){return DB[i][0]+" "+DB[i][1]}
+function idxOf(key){for(var i=0;i<DB.length;i++)if(lk(i)===key)return i;return -1}
+function selKeys(){return sel.map(lk)}
+function sameSet(a,b){return a.length===b.length&&a.every(function(x){return b.indexOf(x)>=0})}
+function saveKits(){if(!lsSet("fls_kits",kits))knote="Could not save: browser storage is unavailable."}
+var MIN=8,MAX=400,VW=700,X0=24,W=636,HB=24,LH=48;
+var Z=[[1,24,"Ultra-wide","UW"],[24,35,"Wide","W"],[35,70,"Standard","Std"],[70,135,"Portrait","Port"],[135,300,"Telephoto","Tele"],[300,100000,"Super-tele","Tele+"]];
+var TC=[4,5,6,8,10,12,14,16,18,20,24,28,35,50,70,85,100,135,150,200,300,400,500,600,800,1000,1200,1500];
+var FC="#BA7517",AC="#1D9E75";
+function X(f){f=Math.max(MIN,Math.min(f,MAX));return X0+(Math.log(f)-Math.log(MIN))/(Math.log(MAX)-Math.log(MIN))*W}
+function fov(f){return Math.round(2*Math.atan(43.27/(2*f))*180/Math.PI*10)/10}
+function r1(n){return Math.round(n*10)/10}
+function apt(a,b,m){return "f/"+(a===b?r1(a*m):r1(a*m)+"–"+r1(b*m))}
+function fl(d){return d[2]===d[3]?d[2]+"mm":d[2]+"–"+d[3]+"mm"}
+function assign(ex){
+  var ord=ex.map(function(e,i){return i}).sort(function(a,b){return ex[a][0]-ex[b][0]}),last=[],res=[];
+  ord.forEach(function(i){var k=0;while(k<last.length&&last[k]>ex[i][0]-6)k++;last[k]=ex[i][1];res[i]=k});
+  return {l:res,n:last.length};
+}
+function cl(c,w){return Math.max(w/2+4,Math.min(VW-w/2-4,c))}
+function lw(big,small,sz){return big.length*sz*0.56+small.length*7.8+8}
+function mk(x,y,big,small,sz,col){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+col+'"><tspan font-size="'+sz+'" font-weight="600">'+big+'</tspan><tspan font-size="14" dx="5">'+small+'</tspan></text>'}
+function init(){var b={};DB.forEach(function(d){b[d[0]]=1});var h='<option value="">All brands</option>';Object.keys(b).forEach(function(k){h+='<option>'+k+'</option>'});document.getElementById("fb").innerHTML=h}
+function list(){
+  var q=document.getElementById("q").value.toLowerCase().trim(),fb=document.getElementById("fb").value,ft=document.getElementById("ft").value,fa=+document.getElementById("fa").value,idx=[];
+  DB.forEach(function(d,i){
+    if(fb&&d[0]!==fb)return;if(ft==="p"&&d[2]!==d[3])return;if(ft==="z"&&d[2]===d[3])return;if(d[4]>fa)return;
+    if(q&&(d[0]+" "+d[1]).toLowerCase().indexOf(q)<0)return;idx.push(i)});
+  idx.sort(function(a,b){return DB[a][2]-DB[b][2]||DB[a][3]-DB[b][3]||DB[a][4]-DB[b][4]});
+  var h="";idx.forEach(function(i){var d=DB[i];
+    h+='<button class="lr" data-i="'+i+'" aria-pressed="'+(sel.indexOf(i)>=0)+'"><span>'+d[0]+' '+d[1]+'</span><span>'+fl(d)+'</span><span>'+apt(d[4],d[5],1)+'</span></button>'});
+  document.getElementById("list").innerHTML=h||'<p class="sm" style="padding:10px;margin:0">No lenses match. Try loosening the filters.</p>';
+  document.getElementById("cnt").textContent=idx.length+" lenses shown";
+}
+function setRange(items){
+  if(!items.length){MIN=8;MAX=400;return}
+  var lo=Math.min.apply(null,items.map(function(t){return t.lo})),hi=Math.max.apply(null,items.map(function(t){return t.hi*crop}));
+  MIN=Math.max(lo-20,lo/2,4);MAX=hi+20;
+  if(MAX<MIN*1.6)MAX=MIN*1.6;
+}
+function draw(){
+  var items=sel.map(function(i){var d=DB[i];return {i:i,d:d,lo:d[2],hi:d[3],aw:d[4],at:d[5],z:d[2]!==d[3],c:d[6]==="C"}}).sort(function(a,b){return a.lo-b.lo||a.hi-b.hi});
+  var fi=items.filter(function(t){return !t.c});
+  setRange(items);
+  function ext(t,m,big,small,sz){
+    var x1=X(t.lo*m),x2=X(t.hi*m),cx=(x1+x2)/2,w=lw(big,small,sz);
+    if(!t.z){var c=cl(x1,w);return [c-w/2-4,c+w/2+4]}
+    var c2=cl(cx,w);return [Math.min(x1,c2-w/2-4),Math.max(x2,c2+w/2+4)];
+  }
+  function tl(t){return [t.z?t.lo+"–"+t.hi:""+t.lo,apt(t.aw,t.at,1),t.z?17:22]}
+  function bl(t){return [t.z?Math.round(t.lo*crop)+"–"+Math.round(t.hi*crop):""+Math.round(t.lo*crop),apt(t.aw,t.at,crop),t.z?17:22]}
+  var top=assign(fi.map(function(t){var l=tl(t);return ext(t,1,l[0],l[1],l[2])}));
+  var bot=assign(items.map(function(t){var l=bl(t);return ext(t,crop,l[0],l[1],l[2])}));
+  var LT=Math.max(top.n,1),LB=Math.max(bot.n,1),ay=40+LT*LH+14,H=ay+HB+LB*LH+52,o=[];
+  Z.forEach(function(z,i){
+    var a0=Math.max(z[0],MIN),b0=Math.min(z[1],MAX);if(b0<=a0)return;
+    var a=X(a0),b=X(b0),w=b-a,lab=w>=z[2].length*6.8+10?z[2]:(w>=z[3].length*6.8+10?z[3]:"");
+    o.push('<rect x="'+a+'" y="'+(ay-HB)+'" width="'+w+'" height="'+(HB*2)+'" fill="var(--text-primary)" fill-opacity="'+(i%2?0.04:0.09)+'"/>');
+    if(lab)o.push('<text x="'+((a+b)/2)+'" y="'+(ay-7)+'" text-anchor="middle" font-size="13" fill="var(--text-secondary)">'+lab+'</text>')});
+  var lastTx=-99;
+  TC.forEach(function(t){if(t<MIN||t>MAX)return;var tx=X(t);if(tx-lastTx<30)return;lastTx=tx;
+    o.push('<line x1="'+tx+'" x2="'+tx+'" y1="'+(ay+2)+'" y2="'+(ay+HB)+'" stroke="var(--border-strong)"/>');
+    o.push('<text x="'+(tx+2)+'" y="'+(ay+19)+'" font-size="13" fill="var(--text-muted)">'+t+'</text>')});
+  o.push('<text x="'+(VW-24)+'" y="18" text-anchor="end" font-size="13" fill="var(--text-muted)">Scale '+Math.round(MIN)+'–'+Math.round(MAX)+'mm</text>');
+  o.push('<text x="'+X0+'" y="18" font-size="14" fill="var(--text-secondary)">Full frame</text>');
+  o.push('<text x="'+X0+'" y="'+(H-10)+'" font-size="14" fill="var(--text-secondary)">APS-C mode (equivalent)</text>');
+  items.forEach(function(t,k){
+    var fa=X(t.lo),fb=X(t.hi),aa=X(t.lo*crop),ab=X(t.hi*crop),yd=ay+HB+40+bot.l[k]*LH,bl_=bl(t),w2=lw(bl_[0],bl_[1],bl_[2]);
+    if(!t.c){
+      var fk=fi.indexOf(t),yu=ay-HB-30-top.l[fk]*LH,tl_=tl(t),w1=lw(tl_[0],tl_[1],tl_[2]);
+      o.push('<line x1="'+fa+'" y1="'+(ay-HB)+'" x2="'+aa+'" y2="'+(ay+HB)+'" stroke="var(--text-muted)" stroke-dasharray="3 3"/>');
+      if(!t.z){
+        o.push('<line x1="'+fa+'" y1="'+(ay-HB)+'" x2="'+fa+'" y2="'+(yu+7)+'" stroke="'+FC+'" stroke-width="1.5"/><circle cx="'+fa+'" cy="'+(ay-HB)+'" r="5" fill="'+FC+'"/>');
+        o.push(mk(cl(fa,w1),yu,tl_[0],tl_[1],22,FC));
+      }else{
+        o.push('<rect x="'+fa+'" y="'+(yu+3)+'" width="'+(fb-fa)+'" height="'+(ay-HB-yu-3)+'" fill="'+FC+'" fill-opacity="0.09"/>');
+        o.push('<line x1="'+fa+'" y1="'+(ay-HB)+'" x2="'+fa+'" y2="'+yu+'" stroke="'+FC+'"/><line x1="'+fb+'" y1="'+(ay-HB)+'" x2="'+fb+'" y2="'+yu+'" stroke="'+FC+'"/>');
+        o.push('<rect x="'+fa+'" y="'+(yu-3)+'" width="'+(fb-fa)+'" height="6" rx="3" fill="'+FC+'"/>');
+        o.push(mk(cl((fa+fb)/2,w1),yu-10,tl_[0],tl_[1],17,FC));
+      }
+    }
+    if(!t.z){
+      o.push('<line x1="'+aa+'" y1="'+(ay+HB)+'" x2="'+aa+'" y2="'+(yd-20)+'" stroke="'+AC+'" stroke-width="1.5"/><circle cx="'+aa+'" cy="'+(ay+HB)+'" r="5" fill="'+AC+'"/>');
+      o.push(mk(cl(aa,w2),yd,bl_[0],bl_[1],22,AC));
+    }else{
+      o.push('<rect x="'+aa+'" y="'+(ay+HB)+'" width="'+(ab-aa)+'" height="'+(yd-23-(ay+HB))+'" fill="'+AC+'" fill-opacity="0.09"/>');
+      o.push('<line x1="'+aa+'" y1="'+(ay+HB)+'" x2="'+aa+'" y2="'+(yd-23)+'" stroke="'+AC+'"/><line x1="'+ab+'" y1="'+(ay+HB)+'" x2="'+ab+'" y2="'+(yd-23)+'" stroke="'+AC+'"/>');
+      o.push('<rect x="'+aa+'" y="'+(yd-26)+'" width="'+(ab-aa)+'" height="6" rx="3" fill="'+AC+'"/>');
+      o.push(mk(cl((aa+ab)/2,w2),yd,bl_[0],bl_[1],17,AC));
+    }
+  });
+  var sv=document.getElementById("sc");sv.setAttribute("viewBox","0 0 "+VW+" "+H);
+  sv.innerHTML='<title>Focal length scale</title><desc>Selected lenses plotted on a logarithmic focal length scale, full-frame above and APS-C equivalents below</desc>'+o.join("");
+  var r="";
+  items.forEach(function(t){var d=t.d,ea=t.lo*crop,eb=t.hi*crop;
+    r+='<div class="rw"><span><b>'+d[0]+' '+d[1]+'</b>'+(t.c?'<br><span class="sm">APS-C only, auto-crops on a7C II</span>':'')+(d[0]==="Canon FD"?'<br><span class="sm">Manual lens on an FD to E adapter</span>':'')+'</span>'
+      +'<span>'+(t.z?fl(d)+'<br><span class="sm">'+r1(t.hi/t.lo)+'× zoom, '+fov(t.lo)+'–'+fov(t.hi)+'°</span>':d[2]+'mm<br><span class="sm">'+fov(t.lo)+'° view</span>')+'</span>'
+      +'<span>'+apt(t.aw,t.at,1)+'<br><span class="sm">APS-C mode: '+r1(ea)+(t.z?'–'+r1(eb):'')+'mm, DoF-equiv. '+apt(t.aw,t.at,crop)+'</span></span>'
+      +'<button class="x" data-x="'+t.i+'" aria-label="Remove '+d[1]+'">×</button></div>'});
+  document.getElementById("rows").innerHTML=r||'<p class="sm" style="margin:0">Nothing selected. Tap a lens in the list above.</p>';
+}
+function drawSize(){
+  var wrap=document.getElementById("szw"),svg=document.getElementById("sz");
+  var it=sel.map(function(i){var d=DB[i];return {d:d,lo:d[2],hi:d[3],z:d[2]!==d[3]}}).sort(function(a,b){return a.lo-b.lo||a.hi-b.hi});
+  if(!it.length){wrap.hidden=true;return}
+  wrap.hidden=false;
+  var data=it.map(function(t){return {t:t,s:SZ[t.d[0]+" "+t.d[1]]}});
+  var maxL=Math.max.apply(null,data.map(function(x){return x.s?x.s[1]+(x.s[4]||0):60}));
+  var k=Math.min(2.4,230/maxL),TOP=22,B=TOP+maxL*k,LEFT=44,o=[],x0=LEFT;
+  var slots=data.map(function(x){return Math.max((x.s?x.s[0]:50)*k+20,160)});
+  var total=LEFT+slots.reduce(function(a,b){return a+b},0)+10,H=B+4*k+24+4*17+6;
+  for(var g=50;g<=maxL;g+=50){var gy=B-g*k;
+    o.push('<line x1="'+(LEFT-6)+'" x2="'+(total-10)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--border)" stroke-dasharray="2 4"/>');
+    o.push('<text x="'+(LEFT-10)+'" y="'+(gy+4)+'" text-anchor="end" font-size="11" fill="var(--text-muted)">'+g+'</text>');}
+  o.push('<line x1="'+(LEFT-6)+'" x2="'+(total-10)+'" y1="'+B+'" y2="'+B+'" stroke="var(--border-strong)"/>');
+  o.push('<text x="'+(LEFT-10)+'" y="'+(TOP-8)+'" text-anchor="end" font-size="11" fill="var(--text-muted)">mm</text>');
+  data.forEach(function(x,i){
+    var t=x.t,d=t.d,cx=x0+slots[i]/2,s=x.s,nm=d[0]+" "+(t.z?t.lo+"–"+t.hi:t.lo)+"mm",ap=apt(d[4],d[5],1),y1=B+4*k+22;
+    if(s){
+      var D=s[0]*k,L=s[1]*k,ad=(s[4]||0)*k;
+      o.push('<rect x="'+(cx-27*k)+'" y="'+B+'" width="'+(54*k)+'" height="'+(3.5*k)+'" rx="2" fill="var(--text-primary)" fill-opacity="0.15" stroke="var(--text-primary)" stroke-width="1"/>');
+      o.push('<rect x="'+(cx-D/2)+'" y="'+(B-ad-L)+'" width="'+D+'" height="'+L+'" rx="'+Math.min(9,D/6)+'" fill="'+FC+'" fill-opacity="0.10" stroke="'+FC+'" stroke-width="2"/>');
+      if(ad)o.push('<rect x="'+(cx-30*k)+'" y="'+(B-ad)+'" width="'+(60*k)+'" height="'+ad+'" fill="var(--text-primary)" fill-opacity="0.12" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 3"/>');
+      o.push('<line x1="'+(cx-D/2+3)+'" x2="'+(cx+D/2-3)+'" y1="'+(B-ad-L+L*0.1)+'" y2="'+(B-ad-L+L*0.1)+'" stroke="'+FC+'" stroke-opacity="0.6"/>');
+      o.push('<line x1="'+(cx-D/2+3)+'" x2="'+(cx+D/2-3)+'" y1="'+(B-ad-5*k)+'" y2="'+(B-ad-5*k)+'" stroke="'+FC+'" stroke-opacity="0.6"/>');
+    }else{
+      o.push('<rect x="'+(cx-25*k)+'" y="'+(B-60*k)+'" width="'+(50*k)+'" height="'+(60*k)+'" rx="6" fill="none" stroke="var(--text-muted)" stroke-dasharray="5 4"/>');
+      o.push('<text x="'+cx+'" y="'+(B-30*k+6)+'" text-anchor="middle" font-size="20" fill="var(--text-muted)">?</text>');
+    }
+    o.push('<text x="'+cx+'" y="'+y1+'" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-primary)">'+nm+'</text>');
+    o.push('<text x="'+cx+'" y="'+(y1+17)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">'+ap+'</text>');
+    o.push('<text x="'+cx+'" y="'+(y1+34)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">'+(s?(s[3]?"~":"")+"Ø"+r1(s[0])+" × "+r1(s[1])+" mm":"No size data")+'</text>');
+    o.push('<text x="'+cx+'" y="'+(y1+51)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">'+(s&&s[2]?(s[3]?"~":"")+s[2]+" g"+(s[4]?" · +"+s[4]+"mm adapter":""):"")+'</text>');
+    x0+=slots[i];
+  });
+  var fdn=document.getElementById("szn");
+  fdn.textContent=data.some(function(x){return x.t.d[0]==="Canon FD"})?"Canon FD lenses are drawn on a 24mm FD to E adapter (FD flange 42mm minus E-mount 18mm). They are fully manual: set the aperture on the lens ring, focus by hand with peaking or magnification, and enter the focal length in the camera so SteadyShot works. Pick an adapter that explicitly supports breech-lock FD lenses.":"";
+  svg.setAttribute("viewBox","0 0 "+total+" "+H);svg.setAttribute("width",total);svg.setAttribute("height",H);
+  svg.style.maxWidth="none";svg.innerHTML=o.join("");
+}
+function all(){list();draw();drawSize();knote="";kitUI()}
+["q","fb","ft","fa"].forEach(function(id){document.getElementById(id).addEventListener(id==="q"?"input":"change",list)});
+document.getElementById("list").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i,k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else sel.push(i);all()};
+document.getElementById("rows").onclick=function(e){var b=e.target.closest("button");if(!b)return;sel.splice(sel.indexOf(+b.dataset.x),1);all()};
+document.getElementById("clr").onclick=function(){sel=[];all()};
+function kitUI(){
+  var names=Object.keys(kits),h="";
+  names.forEach(function(n){h+='<button class="kc" data-n="'+n.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'" aria-pressed="'+(n===active)+'">'+n.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</button>'});
+  document.getElementById("kitchips").innerHTML=h;
+  var nk=document.getElementById("nokits");nk.hidden=names.length>0;
+  nk.textContent=lsOK?"No saved kits yet":"No saved kits yet (browser storage is off, so kits last only until you close the page)";
+  document.getElementById("kupd").disabled=!active;
+  var d=document.getElementById("kdel");d.disabled=!active;d.textContent=delArm?"Confirm delete":"Delete kit";
+  var msg=knote;
+  if(!msg&&active&&kits[active]){var cur=selKeys().filter(function(k){return true});if(!sameSet(cur,kits[active]))msg="Unsaved changes to \u201c"+active+"\u201d. Press Update kit to keep them."}
+  document.getElementById("kmsg").textContent=msg;
+}
+function disarm(){delArm=false;clearTimeout(delTimer)}
+document.getElementById("kitchips").onclick=function(e){
+  var b=e.target.closest("button");if(!b)return;var n=b.dataset.n;if(!kits[n])return;
+  disarm();sel=[];var miss=0;
+  kits[n].forEach(function(k){var i=idxOf(k);if(i>=0&&sel.indexOf(i)<0)sel.push(i);else miss++});
+  active=n;document.getElementById("kn").value=n;all();
+  if(miss){knote=miss+" lens"+(miss>1?"es":"")+" in this kit could not be found and "+(miss>1?"were":"was")+" skipped.";kitUI()}
+};
+document.getElementById("ksave").onclick=function(){
+  disarm();var n=document.getElementById("kn").value.trim();
+  if(!n){knote="Enter a name for the kit first.";kitUI();return}
+  if(!sel.length){knote="Add at least one lens before saving a kit.";kitUI();return}
+  if(kits[n]){knote="A kit called \u201c"+n+"\u201d already exists. Select it and press Update kit, or pick another name.";kitUI();return}
+  kits[n]=selKeys();active=n;knote="";saveKits();var f=knote;knote=f||"Saved \u201c"+n+"\u201d.";kitUI();
+};
+document.getElementById("kupd").onclick=function(){
+  disarm();if(!active)return;
+  var n=document.getElementById("kn").value.trim()||active;
+  if(!sel.length){knote="Add at least one lens, or use Delete kit to remove it.";kitUI();return}
+  if(n!==active&&kits[n]){knote="A kit called \u201c"+n+"\u201d already exists. Choose a different name.";kitUI();return}
+  if(n!==active){delete kits[active];active=n}
+  kits[active]=selKeys();knote="";saveKits();var f=knote;knote=f||"Updated \u201c"+active+"\u201d.";kitUI();
+};
+document.getElementById("kdel").onclick=function(){
+  if(!active)return;
+  if(!delArm){delArm=true;delTimer=setTimeout(function(){delArm=false;kitUI()},4000);knote="Press again to delete \u201c"+active+"\u201d. Your selection stays on screen.";kitUI();return}
+  disarm();var n=active;delete kits[n];active=null;document.getElementById("kn").value="";knote="";saveKits();var f=knote;knote=f||"Deleted \u201c"+n+"\u201d.";kitUI();
+};
+
+document.getElementById("cb").onclick=function(){
+  var n=document.getElementById("cn").value.trim(),a=Math.round(+document.getElementById("c1").value),b=Math.round(+document.getElementById("c2").value)||a,
+  f1=+document.getElementById("c3").value,f2=+document.getElementById("c4").value||f1,s="F",er=document.getElementById("err");
+  if(!a||a<8||b>1000||b<a){er.textContent="Enter a valid focal length (8 to 1000mm) and make the long end at least the short end.";return}
+  if(!f1||f1<0.7||f2<f1){er.textContent="Enter a max aperture, and the long-end aperture must not be wider than the short end.";return}
+  er.textContent="";var nm=n||(a===b?a+"mm f/"+f1:a+"-"+b+"mm f/"+f1);DB.push(["Custom",nm,a,b,f1,f2,s]);
+  var dd=+document.getElementById("c5").value,ll=+document.getElementById("c6").value,ww=+document.getElementById("c7").value;
+  if(dd>0&&ll>0)SZ["Custom "+nm]=[dd,ll,ww>0?ww:0,0];customs.push({row:DB[DB.length-1],sz:SZ["Custom "+nm]||null});lsSet("fls_custom",customs);sel.push(DB.length-1);
+  ["cn","c1","c2","c3","c4","c5","c6","c7"].forEach(function(id){document.getElementById(id).value=""});all()};
+init();all();
+</script>
+</body>
+</html>
