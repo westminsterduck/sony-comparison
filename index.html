@@ -5,9 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Focal Scale: Sony E-mount lenses and bodies</title>
+<meta name="description" content="Compare Sony E-mount lenses and camera bodies: focal length coverage in full frame and APS-C mode, sizes, weights and saved kits.">
+<meta property="og:title" content="Focal Scale: Sony E-mount lenses and bodies">
+<meta property="og:description" content="Plot lenses on a focal length scale, compare body sizes and build kits for Sony E-mount.">
+<meta name="theme-color" content="#f2f0e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='15' fill='%23fbfaf6' stroke='%231b1f24' stroke-width='2.5'/%3E%3Ccircle cx='17' cy='17' r='9' fill='none' stroke='%23b0670c' stroke-width='2.5'/%3E%3Ccircle cx='17' cy='17' r='3.5' fill='%2317806a'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#f2f0e9;--card:#fbfaf6;--surface-2:#ece9e0;--text-primary:#1b1f24;--text-secondary:#555b63;--text-muted:#757a82;
+  --bg:#f2f0e9;--card:#fbfaf6;--surface-2:#ece9e0;--text-primary:#1b1f24;--text-secondary:#555b63;--text-muted:#646971;
   --border:#e0dcd0;--border-strong:#bdb8a9;--text-danger:#b3261e;--fc:#b0670c;--ac:#17806a;--accent:#1b1f24;--accent-ink:#f2f0e9;
   --radius:10px;--shadow:0 1px 2px rgba(30,25,10,.06);color-scheme:light dark;
 }
@@ -56,6 +62,31 @@ input::placeholder{color:var(--text-muted)}
 .btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.warn{border-color:var(--text-danger);color:var(--text-danger)}
+
+/* toast, toggles, print */
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:10px 12px 10px 16px;box-shadow:0 6px 24px rgba(0,0,0,.22);font-size:14px;animation:tin .18s ease-out}
+.toast[hidden]{display:none}
+.toast span{overflow:hidden;text-overflow:ellipsis}
+.tbtn{border:1px solid currentColor;background:transparent;color:inherit;border-radius:7px;padding:4px 12px;min-height:32px;font-weight:600;white-space:nowrap}
+@keyframes tin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.sel-tog{border:1px solid var(--border-strong);background:transparent;border-radius:999px;padding:2px 10px;min-height:28px;font-size:12px;color:var(--text-secondary)}
+.sel-tog[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sel-tog:disabled{opacity:.45;cursor:not-allowed}
+.nores{padding:16px 12px;text-align:center;font-size:13px;color:var(--text-secondary)}
+.nores .btn{margin-top:8px}
+kbd{font:inherit;font-size:11px;border:1px solid var(--border-strong);border-radius:4px;padding:0 4px;color:var(--text-muted)}
+input[type=search]{background:var(--bg);border:1px solid var(--border-strong);border-radius:8px;padding:6px 10px;min-height:36px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .top,aside.side,#kact,.ctl,.x,.toast,.fchips,details.custom{display:none!important}
+  body{background:#fff;color:#000}
+  .grid:not([hidden]){display:block!important}
+  .grid>.main{width:100%!important}
+  .scroll{overflow:visible!important}
+  table.cmp{width:100%}
+  .card,.stat{box-shadow:none;break-inside:avoid;border-color:#ccc}
+  main.wrap{padding:0!important;max-width:none!important}
+}
 
 /* focal chips */
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -189,7 +220,7 @@ table.cmp{border-collapse:collapse;min-width:100%;font-size:14px}
 .cmp tbody th{font-weight:500;color:var(--text-secondary);white-space:nowrap}
 .cmp th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
 .cmp td.best{color:var(--ac);font-weight:650}
-.cmp .rm{margin-left:8px;width:24px;height:24px;border-radius:6px;font-size:13px}
+.cmp .rm{margin-left:8px;width:28px;height:28px;border-radius:6px;font-size:14px}
 .note{font-size:13px;color:var(--text-secondary);margin-top:10px}
 </style>
 </head>
@@ -212,14 +243,14 @@ table.cmp{border-collapse:collapse;min-width:100%;font-size:14px}
   <div class="grid" id="pl" role="tabpanel" aria-labelledby="tab-l">
     <aside class="card side" aria-label="Lens picker">
       <h2>Lenses</h2>
-      <input id="q" type="text" placeholder="Search, e.g. 35 or Tamron" aria-label="Search lenses" style="width:100%">
+      <input id="q" type="search" placeholder="Search, e.g. 35 or Tamron" aria-label="Search lenses" aria-keyshortcuts="/" style="width:100%" autocomplete="off">
       <div class="fchips" id="fchips" role="group" aria-label="Focal length"></div>
       <div class="filters">
         <select id="fb" aria-label="Brand"><option value="">All brands</option></select>
         <select id="ft" aria-label="Type"><option value="">Primes and zooms</option><option value="p">Primes</option><option value="z">Zooms</option></select>
         <select id="fa" aria-label="Aperture"><option value="99">Any aperture</option><option value="1.4">f/1.4 or faster</option><option value="2">f/2 or faster</option><option value="2.8">f/2.8 or faster</option><option value="4">f/4 or faster</option></select>
       </div>
-      <div class="meta"><span id="cnt"></span><span>Tap to add or remove</span></div>
+      <div class="meta"><span id="cnt"></span><button type="button" class="sel-tog" id="onlyL" aria-pressed="false">Selected only</button></div>
       <div id="list" class="list"></div>
       <details class="custom"><summary>Add a lens that isn't listed</summary>
         <div class="cust">
@@ -265,13 +296,13 @@ table.cmp{border-collapse:collapse;min-width:100%;font-size:14px}
   <div class="grid" id="pb" role="tabpanel" aria-labelledby="tab-b" hidden>
     <aside class="card side" aria-label="Body picker">
       <h2>Camera bodies</h2>
-      <input id="bq" type="text" placeholder="Search, e.g. a7 or FX" aria-label="Search bodies" style="width:100%">
+      <input id="bq" type="search" placeholder="Search, e.g. a7 or FX" aria-label="Search bodies" aria-keyshortcuts="/" style="width:100%" autocomplete="off">
       <div class="filters">
         <select id="bf" aria-label="Sensor"><option value="">All sensors</option><option value="F">Full frame</option><option value="C">APS-C</option></select>
         <select id="bln" aria-label="Series"><option value="">All series</option></select>
         <select id="bs" aria-label="Sort"><option value="new">Newest first</option><option value="light">Lightest first</option><option value="small">Smallest first</option><option value="res">Highest resolution</option><option value="name">Name</option></select>
       </div>
-      <div class="meta"><span id="bcnt"></span><span>Tap to add or remove</span></div>
+      <div class="meta"><span id="bcnt"></span><button type="button" class="sel-tog" id="onlyB" aria-pressed="false">Selected only</button></div>
       <div id="blist" class="list"></div>
     </aside>
     <div class="main">
@@ -320,7 +351,7 @@ table.cmp{border-collapse:collapse;min-width:100%;font-size:14px}
     <div class="main">
       <section class="card khead">
         <div><p class="eyebrow" id="kstate">Not saved yet</p><h2 class="ktitle" id="ktitle">Current selection</h2><p class="sm" id="ksub"></p></div>
-        <div class="ctl" id="kact"><button class="btn" id="kcopy">Copy as text</button><button class="btn" data-go="l">Edit lenses</button><button class="btn" data-go="b">Edit bodies</button></div>
+        <div class="ctl" id="kact"><button class="btn pri" id="kshare">Copy share link</button><button class="btn" id="kcopy">Copy as text</button><button class="btn" id="kprint">Print</button><button class="btn" data-go="l">Edit lenses</button><button class="btn" data-go="b">Edit bodies</button></div>
       </section>
       <section class="card ecard" id="kempty">
         <h2>Nothing in this kit yet</h2>
@@ -338,11 +369,13 @@ table.cmp{border-collapse:collapse;min-width:100%;font-size:14px}
         </section>
         <section class="card" id="kbw"><h2>Bodies</h2><div class="bcards" id="kbodies"></div><p class="note">Outlines are front views drawn at the same scale.</p></section>
         <section class="card" id="klw"><h2 style="margin-bottom:8px">Lenses</h2><div class="scroll"><table class="cmp" id="klens"></table></div><p class="note" id="klnote"></p></section>
+        <section class="card" id="ksw"><h2>Lens sizes</h2><p class="sm" style="margin-bottom:8px">Side view at the same scale, mount at the bottom, zooms at their shortest. Canon FD lenses include the adapter (dashed).</p><div class="scroll"><svg id="ksz" role="img" aria-label="Lens size comparison for this kit"></svg></div></section>
         <section class="card" id="kww"><h2>Carry weight</h2><p class="sm" style="margin-bottom:8px">Each body with each lens, and with everything. Bodies include battery and card. Adapters, caps and hoods aren't counted.</p><div class="scroll"><table class="cmp" id="kwt"></table></div></section>
       </div>
     </div>
   </div>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="tmsg"></span><button type="button" class="tbtn" id="tundo">Undo</button></div>
 
 <script>
 var DB=[["Sony", "FE 14mm F1.8 GM", 14, 14, 1.8, 1.8, "F"],
@@ -755,21 +788,23 @@ function initFilters(){
 }
 var FCH=[["≤16",0,16,"16mm and wider"],["20",17,21,"18–21mm"],["24",22,25,"22–25mm"],["28",26,30,"26–30mm"],["35",31,37,"31–37mm"],["40",38,45,"38–45mm"],["50",46,66,"46–66mm"],["85",67,95,"67–95mm"],["105",96,115,"96–115mm"],["135",116,160,"116–160mm"],["200+",161,5000,"161mm and longer"]],fsel=[];
 function fchipUI(){
-  var h='<span class="flab"><span>Focal length'+(fsel.length?' · primes at, or zooms covering, '+fsel.map(function(i){return FCH[i][0]}).join(", ")+'mm':'')+'</span>'+(fsel.length?'<button type="button" data-fc="clear">Clear</button>':'')+'</span>';
+  var h='<span class="flab"><span>Focal length'+(fsel.length?' · primes at '+fsel.map(function(i){return FCH[i][0]}).join(", ")+'mm':'')+'</span>'+(fsel.length?'<button type="button" data-fc="clear">Clear</button>':'')+'</span>';
   FCH.forEach(function(c,i){h+='<button type="button" class="fc" data-fc="'+i+'" aria-pressed="'+(fsel.indexOf(i)>=0)+'" title="'+c[3]+'">'+c[0]+'</button>'});
   $("fchips").innerHTML=h;
 }
-function fmatch(d){if(!fsel.length)return true;return fsel.some(function(i){var c=FCH[i];return d[2]<=c[2]&&d[3]>=c[1]})}
+function fmatch(d){if(!fsel.length)return true;if(d[2]!==d[3])return false;return fsel.some(function(i){var c=FCH[i];return d[2]>=c[1]&&d[2]<=c[2]})}
+var onlyL=false,onlyB=false;
 function listL(){
   var q=$("q").value.toLowerCase().trim(),fb=$("fb").value,ft=$("ft").value,fa=+$("fa").value,idx=[];
   DB.forEach(function(d,i){
-    if(fb&&d[0]!==fb)return;if(ft==="p"&&d[2]!==d[3])return;if(ft==="z"&&d[2]===d[3])return;if(d[4]>fa)return;if(!fmatch(d))return;
+    if(fb&&d[0]!==fb)return;if(ft==="p"&&d[2]!==d[3])return;if(ft==="z"&&d[2]===d[3])return;if(d[4]>fa)return;if(!fmatch(d))return;if(onlyL&&sel.indexOf(i)<0)return;
     if(q&&(d[0]+" "+d[1]).toLowerCase().indexOf(q)<0)return;idx.push(i)});
   idx.sort(function(a,b){return DB[a][2]-DB[b][2]||DB[a][3]-DB[b][3]||DB[a][4]-DB[b][4]});
   var h="";idx.forEach(function(i){var d=DB[i],on=sel.indexOf(i)>=0;
     h+='<button class="lr" data-i="'+i+'" aria-pressed="'+on+'"><span class="nm">'+(on?'<b class="tick">✓</b>':'')+'<i>'+esc(d[0])+'</i> '+esc(d[1])+'</span><span>'+fl(d)+'</span><span>'+apt(d[4],d[5],1)+'</span></button>'});
-  $("list").innerHTML=h||'<p class="sm" style="padding:12px;margin:0">No lenses match. Try loosening the filters.</p>';
-  $("cnt").textContent=idx.length+" lenses";
+  $("list").innerHTML=h||'<div class="nores">No lenses match these filters.<br><button type="button" class="btn" data-reset="l">Clear filters</button></div>';
+  $("cnt").textContent=idx.length+(idx.length===1?" lens":" lenses")+(onlyL?" selected":" · tap to add");
+  var t=$("onlyL");t.setAttribute("aria-pressed",onlyL);t.textContent=onlyL?"Show all":"Selected only"+(sel.length?" ("+sel.length+")":"");t.disabled=!sel.length&&!onlyL;
 }
 function setRange(items){
   if(!items.length){MIN=8;MAX=400;return}
@@ -902,14 +937,15 @@ function ibisTxt(b){return b.ibis===null?"None":(b.ibis===true?"Yes":b.ibis+" st
 function listB(){
   var q=$("bq").value.toLowerCase().trim(),fm=$("bf").value,ln=$("bln").value,so=$("bs").value,arr=[];
   BODIES.forEach(function(b){
-    if(fm&&b.f!==fm)return;if(ln&&b.line!==ln)return;
+    if(fm&&b.f!==fm)return;if(ln&&b.line!==ln)return;if(onlyB&&selB.indexOf(b.n)<0)return;
     if(q&&("sony "+b.n).toLowerCase().indexOf(q)<0)return;arr.push(b)});
   var cmp={new:function(a,b){return b.y-a.y||a.n.localeCompare(b.n)},light:function(a,b){return a.g-b.g},small:function(a,b){return vol(a)-vol(b)},res:function(a,b){return b.mp-a.mp},name:function(a,b){return a.n.localeCompare(b.n)}}[so];
   arr.sort(cmp);
   var h="";arr.forEach(function(b){var on=selB.indexOf(b.n)>=0;
     h+='<button class="lr" data-n="'+esc(b.n)+'" aria-pressed="'+on+'"><span class="nm">'+(on?'<b class="tick">✓</b>':'')+'<i>Sony</i> '+esc(b.n)+(b.mine?'<span class="mine">your camera</span>':'')+'</span><span>'+b.y+'</span><span>'+(b.x?"~":"")+b.g+' g</span></button>'});
-  $("blist").innerHTML=h||'<p class="sm" style="padding:12px;margin:0">No bodies match. Try loosening the filters.</p>';
-  $("bcnt").textContent=arr.length+" bodies";
+  $("blist").innerHTML=h||'<div class="nores">No bodies match these filters.<br><button type="button" class="btn" data-reset="b">Clear filters</button></div>';
+  $("bcnt").textContent=arr.length+(arr.length===1?" body":" bodies")+(onlyB?" selected":" · tap to add");
+  var t=$("onlyB");t.setAttribute("aria-pressed",onlyB);t.textContent=onlyB?"Show all":"Selected only"+(selB.length?" ("+selB.length+")":"");t.disabled=!selB.length&&!onlyB;
 }
 function bShape(b,v,k,x,B,col,detail){
   var d=bd(b,v),w=d[0]*k,h=d[1]*k,y=B-h,o=[];
@@ -1049,10 +1085,10 @@ $("kupd").onclick=function(){
 };
 $("kdel").onclick=function(){
   if(!active)return;
-  if(!delArm){delArm=true;delTimer=setTimeout(function(){delArm=false;knote="";kitUI()},4000);knote="Press again to delete \u201c"+active+"\u201d. Your selection stays on screen.";kitUI();return}
-  disarm();var n=active;delete kits[n];active=null;$("kn").value="";knote="";saveKits();knote=knote||"Deleted \u201c"+n+"\u201d.";kitUI();
+  var n=active,old=kits[n];delete kits[n];active=null;$("kn").value="";knote="";saveKits();kitUI();
+  toast("Deleted \u201c"+n+"\u201d. Your selection is still on screen.",function(){kits[n]=old;active=n;$("kn").value=n;saveKits();kitUI()});
 };
-$("knew").onclick=function(){disarm();sel=[];selB=[];active=null;$("kn").value="";all();knote="Selection cleared. Your saved kits are unchanged.";kitUI()};
+$("knew").onclick=function(){var s=snap();sel=[];selB=[];active=null;$("kn").value="";all();toast("Started a new kit. Saved kits are unchanged.",function(){restore(s)})};
 $("kn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();(active&&$("kn").value.trim()===active?$("kupd"):$("ksave")).click()}});
 
 /* ---------- my kit overview ---------- */
@@ -1082,6 +1118,8 @@ function drawKit(){
   $("statsK").innerHTML=h;
   $("kcw").hidden=!L.length;$("klw").hidden=!L.length;$("kbw").hidden=!Bs.length;$("kww").hidden=!(L.length&&Bs.length&&lg);
   if(L.length){drawCov(L,Bs);drawKL(L,lg,nw)}
+  var src=$("sz"),ks=$("ksz"),hasSz=L.length&&!$("szw").hidden;$("ksw").hidden=!hasSz;
+  if(hasSz){var vb=src.getAttribute("viewBox"),tw=+vb.split(" ")[2];ks.setAttribute("viewBox",vb);ks.innerHTML=src.innerHTML;ks.style.width="100%";ks.style.height="auto";ks.style.maxWidth=tw+"px";ks.style.minWidth=Math.min(tw,44+150*L.length)+"px"}
   if(Bs.length)drawKB(Bs);
   if(L.length&&Bs.length&&lg)drawKW(L,Bs);
 }
@@ -1147,18 +1185,54 @@ function drawKW(L,Bs){
   var anyAp=Lw.some(ap);if(Lw.length>1)t+='<tr class="tot"><th scope="row">All '+Lw.length+' lenses</th>'+Bs.map(function(b){return '<td>'+(b.x||anyAp?"~":"")+kg(b.g+all)+'</td>'}).join("")+'</tr>';
   $("kwt").innerHTML=t+'</tbody>';
 }
-$("kbodies").onclick=function(e){var b=e.target.closest("button[data-xb]");if(!b)return;selB.splice(selB.indexOf(b.dataset.xb),1);all()};
-$("klens").onclick=function(e){var b=e.target.closest("button[data-xl]");if(!b)return;sel.splice(sel.indexOf(+b.dataset.xl),1);all()};
+$("kbodies").onclick=function(e){var b=e.target.closest("button[data-xb]");if(!b)return;rmBody(b.dataset.xb)};
+$("klens").onclick=function(e){var b=e.target.closest("button[data-xl]");if(!b)return;rmLens(+b.dataset.xl)};
 $("kcopy").onclick=function(){
   var L=items(),Bs=kBodies(),t=[active||"My kit"],btn=this;
   if(Bs.length){t.push("","Bodies");Bs.forEach(function(b){t.push("- Sony "+b.n+": "+(b.f==="F"?"full frame":"APS-C")+", "+b.mp+" MP, "+(b.x?"~":"")+b.g+" g")})}
   if(L.length){t.push("","Lenses");L.forEach(function(x){var g=lensG(x);t.push("- "+x.d[0]+" "+x.d[1]+": "+fl(x.d)+" "+apt(x.aw,x.at,1)+" (APS-C mode "+cropFL(x)+")"+(g?", "+g+" g":""))})}
   var w=kitW(curKit());if(w)t.push("","Total weight: "+kg(w));
-  var txt=t.join("\n");
-  function done(ok){btn.textContent=ok?"Copied":"Couldn't copy";setTimeout(function(){btn.textContent="Copy as text"},1800)}
+  copyText(t.join("\n"),function(ok){toast(ok?"Kit list copied to the clipboard.":"Couldn't copy here. Try the share link instead.")});
+};
+function copyText(txt,done){
   function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done(ok)}
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){done(true)},fb);else fb();
+}
+var SEP="~";
+function shareURL(){
+  var p=new URLSearchParams(),L=sel.filter(function(i){return DB[i][0]!=="Custom"}).map(lk);
+  if(L.length)p.set("l",L.join(SEP));if(selB.length)p.set("b",selB.join(SEP));if(active)p.set("n",active);
+  return location.href.split("#")[0]+"#"+p.toString();
+}
+$("kshare").onclick=function(){
+  var cu=sel.filter(function(i){return DB[i][0]==="Custom"}).length,url=shareURL();
+  copyText(url,function(ok){toast(ok?"Share link copied."+(cu?" Custom lenses aren't included.":" Anyone with it sees this kit."):"Couldn't copy. Here's the link: "+url)});
 };
+$("kprint").onclick=function(){window.print()};
+function readShare(){
+  var h=location.hash.slice(1);if(!/(^|&)(l|b)=/.test(h))return false;
+  var p=new URLSearchParams(h),miss=0;sel=[];selB=[];active=null;
+  (p.get("l")||"").split(SEP).filter(Boolean).forEach(function(k){var i=idxOf(k);if(i>=0&&sel.indexOf(i)<0)sel.push(i);else miss++});
+  (p.get("b")||"").split(SEP).filter(Boolean).forEach(function(k){if(bodyOf(k)&&selB.indexOf(k)<0)selB.push(k);else miss++});
+  var n=(p.get("n")||"").slice(0,40);if(n&&!kits[n])$("kn").value=n;
+  try{history.replaceState(null,"",location.href.split("#")[0])}catch(e){}
+  return {n:n,miss:miss};
+}
+
+/* ---------- toast + undo ---------- */
+var toastT=null,undoFn=null;
+function toast(msg,undo){
+  $("tmsg").textContent=msg;undoFn=undo||null;$("tundo").hidden=!undo;$("toast").hidden=false;
+  clearTimeout(toastT);toastT=setTimeout(hideToast,undo?7000:3000);
+}
+function hideToast(){$("toast").hidden=true;undoFn=null}
+$("tundo").onclick=function(){var f=undoFn;hideToast();if(f)f()};
+function snap(){return {sel:sel.slice(),selB:selB.slice(),active:active,kn:$("kn").value}}
+function restore(s){sel=s.sel;selB=s.selB;active=s.active&&kits[s.active]?s.active:null;$("kn").value=s.kn;all()}
+function lensName(i){var d=DB[i];return d[0]+" "+fl(d)}
+function rmLens(i){var s=snap();sel.splice(sel.indexOf(i),1);all();toast("Removed "+lensName(i)+".",function(){restore(s)})}
+function rmBody(n){var s=snap();selB.splice(selB.indexOf(n),1);all();toast("Removed Sony "+n+".",function(){restore(s)})}
+var narrow=window.matchMedia?window.matchMedia("(max-width: 979px)"):{matches:false};
 
 /* ---------- wiring ---------- */
 function all(){
@@ -1166,16 +1240,29 @@ function all(){
   listB();drawB();statsB();drawKit();
   $("bl").textContent=sel.length;$("bb").textContent=selB.length;
   knote="";kitUI();
+  lsSet("fls_sel",{l:sel.map(lk),b:selB.slice(),a:active});
 }
 $("fchips").onclick=function(e){var b=e.target.closest("button[data-fc]");if(!b)return;var v=b.dataset.fc;if(v==="clear")fsel=[];else{v=+v;var k=fsel.indexOf(v);if(k>=0)fsel.splice(k,1);else fsel.push(v)}fchipUI();listL()};
 ["q","fb","ft","fa"].forEach(function(id){$(id).addEventListener(id==="q"?"input":"change",listL)});
 ["bq","bf","bln","bs"].forEach(function(id){$(id).addEventListener(id==="bq"?"input":"change",listB)});
-$("list").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i,k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else sel.push(i);all()};
-$("rows").onclick=function(e){var b=e.target.closest("button");if(!b)return;sel.splice(sel.indexOf(+b.dataset.x),1);all()};
-$("clr").onclick=function(){sel=[];all()};
-$("blist").onclick=function(e){var b=e.target.closest("button");if(!b)return;var n=b.dataset.n,k=selB.indexOf(n);if(k>=0)selB.splice(k,1);else selB.push(n);all()};
-$("btable").onclick=function(e){var b=e.target.closest("button");if(!b)return;selB.splice(selB.indexOf(b.dataset.x),1);all()};
-$("bclr").onclick=function(){selB=[];all()};
+$("list").onclick=function(e){var b=e.target.closest("button.lr");if(!b)return;var i=+b.dataset.i,k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else sel.push(i);all();
+  if(narrow.matches)toast((k>=0?"Removed ":"Added ")+lensName(i)+" · "+plural(sel.length,"lens","lenses")+" selected")};
+$("rows").onclick=function(e){var b=e.target.closest("button");if(!b)return;rmLens(+b.dataset.x)};
+$("clr").onclick=function(){if(!sel.length)return;var s=snap(),n=sel.length;sel=[];all();toast("Cleared "+plural(n,"lens","lenses")+".",function(){restore(s)})};
+$("blist").onclick=function(e){var b=e.target.closest("button.lr");if(!b)return;var n=b.dataset.n,k=selB.indexOf(n);if(k>=0)selB.splice(k,1);else selB.push(n);all();
+  if(narrow.matches)toast((k>=0?"Removed ":"Added ")+"Sony "+n+" · "+plural(selB.length,"body","bodies")+" selected")};
+$("btable").onclick=function(e){var b=e.target.closest("button");if(!b)return;rmBody(b.dataset.x)};
+$("bclr").onclick=function(){if(!selB.length)return;var s=snap(),n=selB.length;selB=[];all();toast("Cleared "+plural(n,"body","bodies")+".",function(){restore(s)})};
+$("onlyL").onclick=function(){onlyL=!onlyL;listL()};
+$("onlyB").onclick=function(){onlyB=!onlyB;listB()};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-reset]");if(!b)return;
+  if(b.dataset.reset==="l"){$("q").value="";$("fb").value="";$("ft").value="";$("fa").value="99";fsel=[];onlyL=false;fchipUI();listL();$("q").focus()}
+  else{$("bq").value="";$("bf").value="";$("bln").value="";onlyB=false;listB();$("bq").focus()}});
+document.addEventListener("keydown",function(e){
+  var tg=e.target,typing=tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable);
+  if(e.key==="/"&&!typing&&!e.metaKey&&!e.ctrlKey&&tab!=="k"){e.preventDefault();var q=$(tab==="b"?"bq":"q");q.focus();q.select()}
+  if(e.key==="Escape"){if(!$("toast").hidden)hideToast();if(tg&&(tg.id==="q"||tg.id==="bq")&&tg.value){tg.value="";tg.id==="q"?listL():listB()}}
+});
 function segWire(id,attr,set){$(id).onclick=function(e){var b=e.target.closest("button");if(!b)return;set(b.dataset[attr]);Array.prototype.forEach.call($(id).children,function(c){c.setAttribute("aria-pressed",c===b)});drawB()}}
 segWire("bview","v",function(v){bview=v});segWire("bmode","m",function(m){bmode=m});
 $("cb").onclick=function(){
@@ -1189,7 +1276,13 @@ $("cb").onclick=function(){
   customs.push({row:DB[DB.length-1],sz:SZ["Custom "+nm]||null});lsSet("fls_custom",customs);sel.push(DB.length-1);
   ["cn","c1","c2","c3","c4","c5","c6","c7"].forEach(function(id){$(id).value=""});all()};
 
-applyTheme();initFilters();fchipUI();setTab(tab);all();
+applyTheme();initFilters();fchipUI();
+(function(){
+  var sh=readShare();
+  if(!sh){var w=lsGet("fls_sel",null);if(w){(w.l||[]).forEach(function(k){var i=idxOf(k);if(i>=0&&sel.indexOf(i)<0)sel.push(i)});(w.b||[]).forEach(function(k){if(bodyOf(k)&&selB.indexOf(k)<0)selB.push(k)});if(w.a&&kits[w.a]){active=w.a;$("kn").value=w.a}}}
+  setTab(sh?"k":tab);all();
+  if(sh)toast("Opened a shared kit"+(sh.n?" \u201c"+sh.n+"\u201d":"")+(sh.miss?" ("+plural(sh.miss,"item","items")+" not found)":"")+". Save it to keep it.");
+})();
 </script>
 </body>
 </html>
