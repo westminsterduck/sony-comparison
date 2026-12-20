@@ -3,93 +3,347 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>E-mount focal length scale</title>
+<meta name="color-scheme" content="light dark">
+<title>Focal Scale: Sony E-mount lenses and bodies</title>
 <style>
 :root{
-  --bg:#f4f2ec;--surface:#fbfaf6;--surface-2:#ebe8df;
-  --text-primary:#1b1f24;--text-secondary:#5f656d;--text-muted:#8a8f96;
-  --border:#dedacf;--border-strong:#b9b4a6;--text-danger:#b3261e;--radius:6px;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+  --bg:#f2f0e9;--card:#fbfaf6;--surface-2:#ece9e0;--text-primary:#1b1f24;--text-secondary:#555b63;--text-muted:#757a82;
+  --border:#e0dcd0;--border-strong:#bdb8a9;--text-danger:#b3261e;--fc:#b0670c;--ac:#17806a;--accent:#1b1f24;--accent-ink:#f2f0e9;
+  --radius:10px;--shadow:0 1px 2px rgba(30,25,10,.06);color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#111418;--surface:#181c21;--surface-2:#232830;--text-primary:#e9e6dd;--text-secondary:#9aa0a8;--text-muted:#757b83;--border:#2d333a;--border-strong:#454c55;--text-danger:#f2877f}
+  :root:not([data-theme="light"]){--bg:#0f1216;--card:#171b21;--surface-2:#222831;--text-primary:#ebe8df;--text-secondary:#a3a9b1;--text-muted:#838992;--border:#2a3038;--border-strong:#454c56;--text-danger:#f2877f;--fc:#e3a23c;--ac:#4fc9ae;--accent:#ebe8df;--accent-ink:#0f1216;--shadow:none}
 }
+:root[data-theme="dark"]{--bg:#0f1216;--card:#171b21;--surface-2:#222831;--text-primary:#ebe8df;--text-secondary:#a3a9b1;--text-muted:#838992;--border:#2a3038;--border-strong:#454c56;--text-danger:#f2877f;--fc:#e3a23c;--ac:#4fc9ae;--accent:#ebe8df;--accent-ink:#0f1216;--shadow:none;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--text-primary);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:26px;font-weight:600;margin:0 0 4px;line-height:1.2}
-.lead{margin:0 0 18px;color:var(--text-secondary)}
-input,select,button{font:inherit;font-size:14px;color:var(--text-primary);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:6px 10px;min-height:34px}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:400 15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+button,input,select{font:inherit;font-size:14px;color:var(--text-primary)}
 button{cursor:pointer}
-button:hover{background:var(--surface-2)}
-input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #1D9E75;outline-offset:2px}
-summary{cursor:pointer}
-svg{display:block}
-svg text{font-family:inherit}
-.lr{display:grid;grid-template-columns:1fr 82px 74px;gap:8px;width:100%;text-align:left;padding:7px 10px;border:0;border-bottom:1px solid var(--border);background:transparent;font-size:14px;border-radius:0;align-items:baseline}
-.lr[aria-pressed="true"]{background:var(--surface-2);font-weight:600}
-.lr span:nth-child(n+2){color:var(--text-secondary);font-size:13px;font-variant-numeric:tabular-nums}
-.rw{display:grid;grid-template-columns:1.3fr 1fr 1fr 30px;gap:8px;padding:8px 0;border-top:1px solid var(--border);font-size:14px;align-items:baseline}
-.rw b{font-weight:600}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .sm{font-size:13px;color:var(--text-secondary)}
-.x{padding:2px 8px}
-.kc[aria-pressed="true"]{background:var(--text-primary);color:var(--bg);border-color:var(--text-primary)}
-button:disabled{opacity:.45;cursor:not-allowed}
-@media (max-width:560px){.rw{grid-template-columns:1fr 30px}.rw>span:nth-child(2),.rw>span:nth-child(3){grid-column:1}}
+h1,h2,h3,p{margin:0}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{flex:none}
+.brand h1{font-size:18px;font-weight:650;line-height:1.1;letter-spacing:-.01em}
+.brand p{font-size:12px;color:var(--text-secondary)}
+.tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:999px}
+.tab{border:0;background:transparent;padding:7px 16px;border-radius:999px;display:flex;gap:8px;align-items:center;font-weight:550;color:var(--text-secondary);min-height:36px}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.badge{font-size:12px;min-width:20px;padding:0 6px;border-radius:999px;background:rgba(127,127,127,.22);line-height:20px;text-align:center}
+.tab[aria-selected="true"] .badge{background:rgba(127,127,127,.35)}
+.theme{border:1px solid var(--border-strong);background:transparent;border-radius:999px;padding:6px 12px;min-height:36px;color:var(--text-secondary);display:flex;align-items:center;gap:6px}
+.theme svg{flex:none}
+@media(max-width:620px){.tabs{flex:1}.tab{flex:1;justify-content:center;padding:7px 8px;gap:6px}.theme{padding:6px 9px}.theme .tlab{display:none}}
+
+main.wrap{padding-top:16px;padding-bottom:48px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{font-size:16px;font-weight:650;letter-spacing:-.005em}
+.chead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctl label{font-size:13px;color:var(--text-secondary)}
+input[type=text],input[type=number],select{background:var(--bg);border:1px solid var(--border-strong);border-radius:8px;padding:6px 10px;min-height:36px}
+input::placeholder{color:var(--text-muted)}
+.btn{background:var(--card);border:1px solid var(--border-strong);border-radius:8px;padding:6px 12px;min-height:36px;font-weight:500}
+.btn:hover{background:var(--surface-2)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.warn{border-color:var(--text-danger);color:var(--text-danger)}
+
+/* focal chips */
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fchips .flab{flex-basis:100%;font-size:13px;color:var(--text-secondary);display:flex;justify-content:space-between}
+.fchips .flab button{border:0;background:none;padding:0;color:var(--ac);font-size:13px;min-height:0}
+.fc{border:1px solid var(--border-strong);background:transparent;border-radius:999px;padding:3px 11px;min-height:32px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.fc:hover{background:var(--surface-2)}
+.fc[aria-pressed="true"]{background:var(--fc);border-color:var(--fc);color:#fff;font-weight:600}
+:root[data-theme="dark"] .fc[aria-pressed="true"]{color:#0f1216}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fc[aria-pressed="true"]{color:#0f1216}}
+
+/* my kit */
+.udot{width:8px;height:8px;border-radius:50%;background:var(--fc);flex:none}
+.klist{max-height:260px}
+.kr .nm{font-weight:550}
+.kr .nm .sm{font-weight:400}
+.kform{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.kform label{font-size:13px;color:var(--text-secondary)}
+.kbtns{display:flex;gap:8px;flex-wrap:wrap}
+.kmsg{min-height:18px;font-size:13px;color:var(--text-secondary)}
+.btn.ghost{border-style:dashed;justify-self:start}
+.khead{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);font-weight:550}
+.eyebrow.dirty{color:var(--fc)}
+.card h2.ktitle{font-size:24px;line-height:1.2;margin:2px 0;letter-spacing:-.01em}
+.ecard{text-align:center;padding:36px 16px}
+.ecard h2{margin-bottom:6px}
+.ecard p{color:var(--text-secondary);max-width:48ch;margin:0 auto 16px}
+.ecard .ctl{justify-content:center}
+.cov{position:relative;padding-top:22px;margin-top:8px}
+.zones{position:absolute;left:0;right:0;top:0;bottom:24px;pointer-events:none}
+.zones>span{position:absolute;top:0;bottom:0;font-size:11px;color:var(--text-muted);padding:3px 5px;white-space:nowrap;overflow:hidden;border-left:1px dashed var(--border)}
+.zones>span.alt{background:var(--surface-2);opacity:.75}
+.crow{position:relative;padding:7px 0 5px;border-top:1px solid var(--border)}
+.crow.tot{border-top:0;padding-bottom:9px}
+.clab{font-size:13px;line-height:1.35;margin-bottom:5px;padding:0 4px}
+.clab b{font-weight:600}
+.clab span{color:var(--text-secondary)}
+.ctrack{position:relative;height:21px;margin:0 6px}
+.bf,.bc,.pf,.pc{position:absolute;display:block}
+.bf{top:1px;height:10px;background:var(--fc);border-radius:5px;min-width:6px}
+.bc{top:14px;height:6px;background:var(--ac);opacity:.6;border-radius:3px;min-width:6px}
+.pf{top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--fc)}
+.pc{top:13px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ac);opacity:.75}
+.crow.tot .bf{height:12px;top:0}
+.caxis{position:relative;height:24px;border-top:1px solid var(--border-strong);margin:0 6px}
+.caxis span{position:absolute;top:4px;transform:translateX(-50%);font-size:11px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.ckey{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin-top:6px}
+.ckey i{display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:6px;vertical-align:0}
+.gaps{margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.gaps li{padding:6px 0;border-top:1px solid var(--border)}
+.gaps li:first-child{border-top:0}
+.gaps b{font-weight:600}
+.tag{font-size:12px;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap;border:1px solid var(--border-strong);color:var(--text-secondary)}
+.tag.ok{border-color:var(--ac);color:var(--ac)}
+.bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.bcard{border:1px solid var(--border);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.bpic{display:flex;align-items:flex-end;justify-content:center;margin-bottom:10px}
+.bhd{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.bhd h3{font-size:15px;font-weight:650;line-height:1.3}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:10px 0 0;font-size:14px}
+.spec dt{color:var(--text-secondary)}
+.spec dd{margin:0;font-variant-numeric:tabular-nums}
+#klens tbody th,#kwt tbody th{white-space:normal;min-width:160px;color:var(--text-primary)}
+.cmp tr.tot th,.cmp tr.tot td,.cmp tfoot th,.cmp tfoot td{font-weight:650;color:var(--text-primary);border-top:2px solid var(--border-strong);border-bottom:0}
+.nw{white-space:nowrap}
+#klens td:nth-child(5),#klens tfoot td,#kwt td{white-space:nowrap}
+.side .klist{flex:0 1 auto;min-height:0}
+.zones .zs{display:none}
+@media(max-width:620px){.zones .zl{display:none}.zones .zs{display:inline}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* layout */
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.grid>*{min-width:0}
+@media(min-width:980px){.grid{grid-template-columns:352px minmax(0,1fr);align-items:start}
+  .side{position:sticky;top:76px;max-height:calc(100vh - 92px);display:flex;flex-direction:column}
+  .side .list{flex:1;min-height:160px;max-height:none}}
+.side{margin-bottom:0}
+.side h2{margin-bottom:10px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}.filters>*{min-width:0;width:100%}
+.filters select:last-child:nth-child(odd){grid-column:1/-1}
+.meta{display:flex;justify-content:space-between;gap:8px;margin:10px 0 6px;font-size:13px;color:var(--text-secondary)}
+.list{overflow-y:auto;border:1px solid var(--border);border-radius:8px;background:var(--bg);max-height:300px}
+.lr{display:grid;grid-template-columns:1fr auto auto;gap:10px;width:100%;text-align:left;padding:8px 10px;border:0;border-bottom:1px solid var(--border);background:transparent;border-radius:0;align-items:baseline;border-left:3px solid transparent}
+.lr:last-child{border-bottom:0}
+.lr:hover{background:var(--surface-2)}
+.lr[aria-pressed="true"]{background:var(--surface-2);border-left-color:var(--fc);font-weight:600}
+.lr .nm i{font-style:normal;color:var(--text-secondary);font-weight:400}
+.lr .nm .tick{color:var(--ac);margin-right:4px}
+.lr span+span{color:var(--text-secondary);font-size:13px;font-variant-numeric:tabular-nums;font-weight:400}
+.mine{font-size:11px;border:1px solid var(--ac);color:var(--ac);border-radius:999px;padding:0 6px;margin-left:6px;font-weight:500;white-space:nowrap}
+details.custom{margin-top:12px}
+details.custom summary{cursor:pointer;font-weight:550;font-size:14px}
+.cust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cust input{width:100%}
+.cust .full{grid-column:1/-1}
+#err{color:var(--text-danger);font-size:13px;min-height:18px;margin-top:6px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow)}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary)}
+.stat .v{font-size:22px;font-weight:650;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .s{font-size:13px;color:var(--text-secondary)}
+
+/* charts */
+svg{display:block;max-width:100%}
+svg text{font-family:inherit}
+.scroll{overflow-x:auto;padding-bottom:4px;position:relative}
+.legend{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin-top:8px}
+.legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.empty{color:var(--text-secondary);padding:18px 4px;text-align:center}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 12px;min-height:34px;border-right:1px solid var(--border-strong)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+/* selected lens rows */
+.rw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr) 34px;gap:10px;padding:10px 0;border-top:1px solid var(--border);align-items:start}
+.rw:first-of-type{border-top:0}
+.rw b{font-weight:600}
+.x{border:1px solid var(--border-strong);background:transparent;border-radius:8px;width:32px;height:32px;padding:0;line-height:1}
+.x:hover{background:var(--surface-2)}
+@media(max-width:620px){.rw{grid-template-columns:minmax(0,1fr) 34px}.rw>span:nth-child(2),.rw>span:nth-child(3){grid-column:1}}
+
+/* compare table */
+table.cmp{border-collapse:collapse;min-width:100%;font-size:14px}
+.cmp th,.cmp td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
+.cmp thead th{font-weight:650;white-space:nowrap;border-bottom:2px solid var(--border-strong);background:var(--card)}
+.cmp tbody th{font-weight:500;color:var(--text-secondary);white-space:nowrap}
+.cmp th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+.cmp td.best{color:var(--ac);font-weight:650}
+.cmp .rm{margin-left:8px;width:24px;height:24px;border-radius:6px;font-size:13px}
+.note{font-size:13px;color:var(--text-secondary);margin-top:10px}
 </style>
 </head>
 <body>
-<main>
-<h1>E-mount focal length scale</h1>
-<p class="lead">Plot lenses on a full-frame scale and see what they become in APS-C mode on the Sony a7C II.</p>
-<div style="padding:0 0 1rem">
-<div id="kitbar" style="margin-bottom:12px">
-<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px">
-<span class="sm">Kits</span><span id="kitchips" style="display:contents"></span><span id="nokits" class="sm">No saved kits yet</span>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-<input id="kn" type="text" placeholder="Kit name" maxlength="40" aria-label="Kit name" style="width:170px">
-<button id="ksave">Save kit</button>
-<button id="kupd">Update kit</button>
-<button id="kdel">Delete kit</button>
-<span id="kmsg" class="sm" role="status"></span>
-</div>
-</div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-<input id="q" type="text" placeholder="Search lenses, e.g. 35 or Tamron" aria-label="Search lenses" style="flex:1;min-width:170px">
-<select id="fb" aria-label="Brand"><option value="">All brands</option></select>
-<select id="ft" aria-label="Type"><option value="">Primes and zooms</option><option value="p">Primes</option><option value="z">Zooms</option></select>
-<select id="fa" aria-label="Aperture"><option value="99">Any aperture</option><option value="1.4">f/1.4 or faster</option><option value="2">f/2 or faster</option><option value="2.8">f/2.8 or faster</option><option value="4">f/4 or faster</option></select>
-</div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><span class="sm" id="cnt"></span><span class="sm">Tap a lens to add or remove it</span></div>
-<div id="list" style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px"></div>
-<details style="margin-bottom:12px"><summary style="font-size:14px">Add a lens that isn't listed</summary>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center">
-<input id="cn" type="text" placeholder="Name (optional)" style="width:150px">
-<input id="c1" type="number" placeholder="From mm" style="width:90px">
-<input id="c2" type="number" placeholder="To mm (zoom)" style="width:110px">
-<input id="c3" type="number" step="0.1" placeholder="Max f/" style="width:80px">
-<input id="c4" type="number" step="0.1" placeholder="f/ at long end" style="width:110px">
-<input id="c5" type="number" placeholder="Diameter mm" style="width:110px"><input id="c6" type="number" placeholder="Length mm" style="width:100px"><input id="c7" type="number" placeholder="Weight g" style="width:90px">
-<button id="cb">Add</button></div>
-<div id="err" class="sm" style="color:var(--text-danger);min-height:18px;margin-top:4px"></div></details>
-<div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:6px">
-<label for="crop" class="sm">Crop factor</label>
-<select id="crop"><option value="1.5">1.5× Sony APS-C</option></select>
-<button id="clr">Clear all</button></div>
-<svg id="sc" viewBox="0 0 700 330" width="100%" role="img" aria-label="Focal length scale"></svg>
-<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin:6px 0 10px">
-<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#BA7517;margin-right:6px"></span>Full frame: focal length and true max aperture</span>
-<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1D9E75;margin-right:6px"></span>APS-C mode: equivalent focal length and equivalent aperture for depth of field</span><span>The scale zooms to fit your lenses with about 20mm of margin each side, and shows 8–400mm when empty.</span></div>
-<div id="szw" hidden style="margin:4px 0 14px">
-<h2 style="font-size:17px;font-weight:600;margin:6px 0 2px">Size comparison</h2>
-<p class="sm" style="margin:0 0 6px">Side view at the same scale, mount at the bottom, lenses at minimum length. Zooms grow when extended. Sizes are manufacturer figures from spec tables; a ~ marks figures I could not check against a spec sheet.</p>
-<div style="overflow-x:auto"><svg id="sz" role="img" aria-label="Lens size comparison"></svg></div><p id="szn" class="sm" style="margin:6px 0 0"></p></div>
-<div id="rows"></div>
-<p class="sm" style="margin:12px 0 0">Specs compiled from public lens lists and manufacturer announcements. Native APS-C lenses are not listed; the scale still shows what full-frame lenses become in APS-C mode. Third-party lists (Viltrox, Samyang, Voigtlander, Laowa) are not exhaustive. Check the manufacturer before buying.</p>
-</div>
+<header class="top"><div class="wrap">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--text-primary)" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="var(--fc)" stroke-width="2"/><circle cx="17" cy="17" r="3.5" fill="var(--ac)"/></svg>
+    <div><h1>Focal Scale</h1><p>Sony E-mount lenses and bodies</p></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Section">
+    <button class="tab" role="tab" id="tab-l" aria-controls="pl" aria-selected="true">Lenses <span class="badge" id="bl">0</span></button>
+    <button class="tab" role="tab" id="tab-b" aria-controls="pb" aria-selected="false" tabindex="-1">Bodies <span class="badge" id="bb">0</span></button>
+    <button class="tab" role="tab" id="tab-k" aria-controls="pk" aria-selected="false" tabindex="-1">My kit <span class="udot" id="bk" title="Unsaved changes" hidden></span></button>
+  </nav>
+  <button class="theme" id="theme" aria-label="Colour theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="tlab">Auto</span></button>
+</div></header>
+
+<main class="wrap">
+  <!-- LENSES -->
+  <div class="grid" id="pl" role="tabpanel" aria-labelledby="tab-l">
+    <aside class="card side" aria-label="Lens picker">
+      <h2>Lenses</h2>
+      <input id="q" type="text" placeholder="Search, e.g. 35 or Tamron" aria-label="Search lenses" style="width:100%">
+      <div class="fchips" id="fchips" role="group" aria-label="Focal length"></div>
+      <div class="filters">
+        <select id="fb" aria-label="Brand"><option value="">All brands</option></select>
+        <select id="ft" aria-label="Type"><option value="">Primes and zooms</option><option value="p">Primes</option><option value="z">Zooms</option></select>
+        <select id="fa" aria-label="Aperture"><option value="99">Any aperture</option><option value="1.4">f/1.4 or faster</option><option value="2">f/2 or faster</option><option value="2.8">f/2.8 or faster</option><option value="4">f/4 or faster</option></select>
+      </div>
+      <div class="meta"><span id="cnt"></span><span>Tap to add or remove</span></div>
+      <div id="list" class="list"></div>
+      <details class="custom"><summary>Add a lens that isn't listed</summary>
+        <div class="cust">
+          <input id="cn" class="full" type="text" placeholder="Name (optional)" aria-label="Custom lens name">
+          <input id="c1" type="number" placeholder="From mm" aria-label="Shortest focal length">
+          <input id="c2" type="number" placeholder="To mm (zoom)" aria-label="Longest focal length">
+          <input id="c3" type="number" step="0.1" placeholder="Max f/" aria-label="Widest aperture">
+          <input id="c4" type="number" step="0.1" placeholder="f/ at long end" aria-label="Aperture at long end">
+          <input id="c5" type="number" placeholder="Diameter mm" aria-label="Diameter">
+          <input id="c6" type="number" placeholder="Length mm" aria-label="Length">
+          <input id="c7" type="number" placeholder="Weight g" aria-label="Weight">
+          <button class="btn pri" id="cb">Add lens</button>
+        </div>
+        <div id="err" role="alert"></div>
+      </details>
+    </aside>
+    <div class="main">
+      <div class="stats" id="statsL"></div>
+      <section class="card">
+        <div class="chead">
+          <div><h2>Focal length scale</h2><p class="sm">Full frame above, APS-C mode equivalents below. The scale fits your selection.</p></div>
+          <div class="ctl"><label for="crop">Crop factor</label><select id="crop"><option value="1.5">1.5× Sony APS-C</option></select><button class="btn" id="clr">Clear lenses</button></div>
+        </div>
+        <svg id="sc" viewBox="0 0 700 330" width="100%" role="img" aria-label="Focal length scale"></svg>
+        <p class="empty" id="escale">Pick lenses from the list to plot them here.</p>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--fc)"></i>Full frame: focal length and max aperture</span>
+          <span><i class="dot" style="background:var(--ac)"></i>APS-C mode: equivalent focal length and depth-of-field aperture</span>
+          <span id="rangeNote"></span>
+        </div>
+      </section>
+      <section class="card" id="szw" hidden>
+        <div class="chead"><div><h2>Size comparison</h2><p class="sm">Side view at the same scale, mount at the bottom, zooms at minimum length. A ~ marks figures I couldn't check against a spec sheet.</p></div></div>
+        <div class="scroll"><svg id="sz" role="img" aria-label="Lens size comparison"></svg></div>
+        <p id="szn" class="note"></p>
+      </section>
+      <section class="card"><h2 style="margin-bottom:6px">Selected lenses</h2><div id="rows"></div></section>
+      <p class="sm">Specs compiled from public lens lists and manufacturer announcements. Native APS-C lenses aren't listed; the scale shows what full-frame lenses become in APS-C mode. Third-party lists are not exhaustive. Check the manufacturer before buying.</p>
+    </div>
+  </div>
+
+  <!-- BODIES -->
+  <div class="grid" id="pb" role="tabpanel" aria-labelledby="tab-b" hidden>
+    <aside class="card side" aria-label="Body picker">
+      <h2>Camera bodies</h2>
+      <input id="bq" type="text" placeholder="Search, e.g. a7 or FX" aria-label="Search bodies" style="width:100%">
+      <div class="filters">
+        <select id="bf" aria-label="Sensor"><option value="">All sensors</option><option value="F">Full frame</option><option value="C">APS-C</option></select>
+        <select id="bln" aria-label="Series"><option value="">All series</option></select>
+        <select id="bs" aria-label="Sort"><option value="new">Newest first</option><option value="light">Lightest first</option><option value="small">Smallest first</option><option value="res">Highest resolution</option><option value="name">Name</option></select>
+      </div>
+      <div class="meta"><span id="bcnt"></span><span>Tap to add or remove</span></div>
+      <div id="blist" class="list"></div>
+    </aside>
+    <div class="main">
+      <div class="stats" id="statsB"></div>
+      <section class="card">
+        <div class="chead">
+          <div><h2>Body size comparison</h2><p class="sm">Drawn to scale from the quoted maximum dimensions.</p></div>
+          <div class="ctl">
+            <span class="seg" id="bview" role="group" aria-label="View"><button data-v="front" aria-pressed="true">Front</button><button data-v="top" aria-pressed="false">Top</button><button data-v="side" aria-pressed="false">Side</button></span>
+            <span class="seg" id="bmode" role="group" aria-label="Layout"><button data-m="row" aria-pressed="true">Side by side</button><button data-m="over" aria-pressed="false">Overlay</button></span>
+            <button class="btn" id="bclr">Clear bodies</button>
+          </div>
+        </div>
+        <p class="empty" id="bempty">Pick bodies from the list to compare their size and specs.</p>
+        <div id="bvis" hidden>
+          <div class="scroll"><svg id="bsv" role="img" aria-label="Camera body size comparison"></svg></div>
+          <div class="legend" id="blegend"></div>
+        </div>
+      </section>
+      <section class="card" id="btw" hidden>
+        <h2 style="margin-bottom:8px">Specs</h2>
+        <div class="scroll"><table class="cmp" id="btable"></table></div>
+        <p class="note">Sizes are maximum width × height × depth as quoted by the maker, so they include the grip and eyecup. Weights include battery and card (CIPA). Volume is the bounding box, so it overstates the real volume. Highlighted cells are the best in the current selection. A ~ marks figures I couldn't check against a spec sheet; IBIS stops and max video are from memory unless noted.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- MY KIT -->
+  <div class="grid" id="pk" role="tabpanel" aria-labelledby="tab-k" hidden>
+    <aside class="card side" aria-label="Saved kits">
+      <h2>Saved kits</h2>
+      <div id="klist" class="list klist"></div>
+      <div class="kform">
+        <label for="kn">Kit name</label>
+        <input id="kn" type="text" placeholder="e.g. Street, Travel" maxlength="40" style="width:100%">
+        <div class="kbtns">
+          <button class="btn pri" id="ksave">Save kit</button>
+          <button class="btn" id="kupd">Update kit</button>
+          <button class="btn warn" id="kdel">Delete kit</button>
+        </div>
+        <div class="kmsg" id="kmsg" role="status"></div>
+        <button class="btn ghost" id="knew">Start a new kit</button>
+      </div>
+      <p class="note" id="kstore">Kits are saved in this browser only, so they won't show up on your other devices.</p>
+    </aside>
+    <div class="main">
+      <section class="card khead">
+        <div><p class="eyebrow" id="kstate">Not saved yet</p><h2 class="ktitle" id="ktitle">Current selection</h2><p class="sm" id="ksub"></p></div>
+        <div class="ctl" id="kact"><button class="btn" id="kcopy">Copy as text</button><button class="btn" data-go="l">Edit lenses</button><button class="btn" data-go="b">Edit bodies</button></div>
+      </section>
+      <section class="card ecard" id="kempty">
+        <h2>Nothing in this kit yet</h2>
+        <p>Pick lenses in the Lenses tab and bodies in the Bodies tab. They'll be summarised here, and you can save the set as a kit.</p>
+        <div class="ctl"><button class="btn pri" data-go="l">Choose lenses</button><button class="btn" data-go="b">Choose bodies</button></div>
+      </section>
+      <div id="kbody" hidden>
+        <div class="stats" id="statsK"></div>
+        <section class="card" id="kcw">
+          <h2>Focal coverage</h2>
+          <p class="sm">Where each lens sits on a log scale, in full frame and in APS-C mode.</p>
+          <div id="kcov"></div>
+          <div class="ckey"><span><i style="background:var(--fc)"></i>Full frame</span><span><i style="background:var(--ac);opacity:.6"></i>APS-C mode or an APS-C body (×1.5)</span></div>
+          <ul class="gaps" id="kgap"></ul>
+        </section>
+        <section class="card" id="kbw"><h2>Bodies</h2><div class="bcards" id="kbodies"></div><p class="note">Outlines are front views drawn at the same scale.</p></section>
+        <section class="card" id="klw"><h2 style="margin-bottom:8px">Lenses</h2><div class="scroll"><table class="cmp" id="klens"></table></div><p class="note" id="klnote"></p></section>
+        <section class="card" id="kww"><h2>Carry weight</h2><p class="sm" style="margin-bottom:8px">Each body with each lens, and with everything. Bodies include battery and card. Adapters, caps and hoods aren't counted.</p><div class="scroll"><table class="cmp" id="kwt"></table></div></section>
+      </div>
+    </div>
+  </div>
 </main>
+
 <script>
 var DB=[["Sony", "FE 14mm F1.8 GM", 14, 14, 1.8, 1.8, "F"],
 ["Sony", "FE 16mm F1.8 G", 16, 16, 1.8, 1.8, "F"],
@@ -265,7 +519,8 @@ var DB=[["Sony", "FE 14mm F1.8 GM", 14, 14, 1.8, 1.8, "F"],
 ["Yongnuo", "YN85mm F1.8S DF DSM", 85, 85, 1.8, 1.8, "F"],
 ["Tokina", "atx-m 85mm F1.8 FE", 85, 85, 1.8, 1.8, "F"],
 ["AstrHori", "AF 85mm F1.8 II FE", 85, 85, 1.8, 1.8, "F"],
-["Meike", "AF 85mm F1.4 II FE", 85, 85, 1.4, 1.4, "F"]];
+["Meike", "AF 85mm F1.4 II FE", 85, 85, 1.4, 1.4, "F"],
+["Viltrox", "AF 26mm F2.8 EVO FE", 26, 26, 2.8, 2.8, "F"]];
 var SZ={
 "Sony FE 35mm F1.8":[65.6, 73, 280, 0],
 "Sony FE 24mm F1.4 GM":[75.4, 92.4, 445, 0],
@@ -436,25 +691,52 @@ var SZ={
 "Tamron 70-180mm F2.8 Di III VXD":[81, 149, 810, 1],
 "Sigma 105mm F1.4 DG HSM Art":[115.9, 131.5, 1645, 1],
 "7Artisans AF 85mm F1.8 FE":[72, 96, 437, 0],
-"Meike AF 85mm F1.4 II FE":[85, 110, 648, 0]};
-var sel=[],crop=1.5;
+"Meike AF 85mm F1.4 II FE":[85, 110, 648, 0],
+"Viltrox AF 26mm F2.8 EVO FE":[66, 23.8, 130, 0]};
+var LINES={"A1": "Flagship (α1)", "A9": "Sports (α9)", "A7": "Full-frame α7 series", "A7C": "Compact full frame (α7C)", "Cinema": "Cinema Line (FX)", "ZV": "Vlog (ZV)", "A6000": "APS-C α6000 series"};
+var BODIES=[{"n": "a1", "y": 2021, "line": "A1", "f": "F", "mp": 50.1, "w": 128.9, "h": 96.9, "d": 80.8, "g": 737, "ibis": 5.5, "v": "8K30", "x": 0}, {"n": "a1 II", "y": 2024, "line": "A1", "f": "F", "mp": 50.1, "w": 128.9, "h": 96.9, "d": 82.9, "g": 743, "ibis": 8.5, "v": "8K30", "x": 1}, {"n": "a9", "y": 2017, "line": "A9", "f": "F", "mp": 24.2, "w": 126.9, "h": 95.6, "d": 63.0, "g": 673, "ibis": true, "v": "4K (1080p only)", "x": 1}, {"n": "a9 II", "y": 2019, "line": "A9", "f": "F", "mp": 24.2, "w": 128.9, "h": 96.4, "d": 77.5, "g": 678, "ibis": true, "v": "4K30", "x": 1}, {"n": "a9 III", "y": 2023, "line": "A9", "f": "F", "mp": 24.6, "w": 136.1, "h": 96.9, "d": 72.7, "g": 617, "ibis": 8.0, "v": "4K120", "x": 1}, {"n": "a7", "y": 2013, "line": "A7", "f": "F", "mp": 24.3, "w": 126.9, "h": 94.4, "d": 48.2, "g": 474, "ibis": null, "v": "1080p", "x": 1}, {"n": "a7 II", "y": 2014, "line": "A7", "f": "F", "mp": 24.3, "w": 126.9, "h": 96.0, "d": 60.0, "g": 599, "ibis": true, "v": "1080p", "x": 0}, {"n": "a7 III", "y": 2018, "line": "A7", "f": "F", "mp": 24.2, "w": 126.9, "h": 95.6, "d": 73.7, "g": 650, "ibis": true, "v": "4K30", "x": 0}, {"n": "a7 IV", "y": 2021, "line": "A7", "f": "F", "mp": 33.0, "w": 131.3, "h": 96.4, "d": 79.8, "g": 659, "ibis": 5.5, "v": "4K60", "x": 0}, {"n": "a7 V", "y": 2025, "line": "A7", "f": "F", "mp": 33.0, "w": 130.3, "h": 96.4, "d": 82.4, "g": 695, "ibis": true, "v": "4K120", "x": 0}, {"n": "a7R", "y": 2013, "line": "A7", "f": "F", "mp": 36.4, "w": 126.9, "h": 94.4, "d": 48.2, "g": 465, "ibis": null, "v": "1080p", "x": 1}, {"n": "a7R II", "y": 2015, "line": "A7", "f": "F", "mp": 42.4, "w": 126.9, "h": 95.7, "d": 60.3, "g": 625, "ibis": true, "v": "4K30", "x": 1}, {"n": "a7R III", "y": 2017, "line": "A7", "f": "F", "mp": 42.4, "w": 126.9, "h": 95.6, "d": 73.7, "g": 657, "ibis": true, "v": "4K30", "x": 1}, {"n": "a7R IV", "y": 2019, "line": "A7", "f": "F", "mp": 61.0, "w": 128.9, "h": 96.4, "d": 77.5, "g": 665, "ibis": 5.5, "v": "4K30", "x": 1}, {"n": "a7R V", "y": 2022, "line": "A7", "f": "F", "mp": 61.0, "w": 131.3, "h": 96.9, "d": 82.4, "g": 723, "ibis": 8.0, "v": "8K24", "x": 1}, {"n": "a7R VI", "y": 2026, "line": "A7", "f": "F", "mp": 66.8, "w": 132.7, "h": 96.9, "d": 82.9, "g": 713, "ibis": 8.5, "v": "8K30", "x": 0}, {"n": "a7S", "y": 2014, "line": "A7", "f": "F", "mp": 12.2, "w": 126.9, "h": 94.4, "d": 48.2, "g": 489, "ibis": null, "v": "4K (external)", "x": 1}, {"n": "a7S II", "y": 2015, "line": "A7", "f": "F", "mp": 12.2, "w": 126.9, "h": 95.7, "d": 60.3, "g": 627, "ibis": true, "v": "4K30", "x": 1}, {"n": "a7S III", "y": 2020, "line": "A7", "f": "F", "mp": 12.1, "w": 128.9, "h": 96.9, "d": 80.8, "g": 699, "ibis": 5.5, "v": "4K120", "x": 0}, {"n": "a7C", "y": 2020, "line": "A7C", "f": "F", "mp": 24.2, "w": 124.0, "h": 71.1, "d": 59.7, "g": 509, "ibis": true, "v": "4K30", "x": 1}, {"n": "a7C II", "y": 2023, "line": "A7C", "f": "F", "mp": 33.0, "w": 124.0, "h": 71.1, "d": 63.4, "g": 514, "ibis": 7.0, "v": "4K60", "x": 0, "mine": true}, {"n": "a7CR", "y": 2023, "line": "A7C", "f": "F", "mp": 61.0, "w": 124.0, "h": 71.1, "d": 63.4, "g": 515, "ibis": 7.0, "v": "4K60", "x": 1}, {"n": "ZV-E1", "y": 2023, "line": "ZV", "f": "F", "mp": 12.1, "w": 121.0, "h": 71.9, "d": 54.3, "g": 483, "ibis": true, "v": "4K120", "x": 0}, {"n": "FX3", "y": 2021, "line": "Cinema", "f": "F", "mp": 12.1, "w": 129.7, "h": 77.8, "d": 84.5, "g": 715, "ibis": true, "v": "4K120", "x": 1}, {"n": "FX2", "y": 2025, "line": "Cinema", "f": "F", "mp": 33.0, "w": 129.7, "h": 77.8, "d": 85.0, "g": 679, "ibis": true, "v": "4K60", "x": 1}, {"n": "FX5", "y": 2026, "line": "Cinema", "f": "F", "mp": 16.6, "w": 132.2, "h": 79.0, "d": 87.0, "g": 734, "ibis": true, "v": "4K120", "x": 0}, {"n": "FX30", "y": 2022, "line": "Cinema", "f": "C", "mp": 26.0, "w": 129.7, "h": 77.8, "d": 84.5, "g": 646, "ibis": null, "v": "4K120", "x": 1}, {"n": "a6700", "y": 2023, "line": "A6000", "f": "C", "mp": 26.0, "w": 122.0, "h": 69.0, "d": 75.1, "g": 493, "ibis": 5.0, "v": "4K120", "x": 1}, {"n": "a6600", "y": 2019, "line": "A6000", "f": "C", "mp": 24.2, "w": 120.0, "h": 66.9, "d": 59.0, "g": 503, "ibis": true, "v": "4K30", "x": 1}, {"n": "a6500", "y": 2016, "line": "A6000", "f": "C", "mp": 24.2, "w": 120.0, "h": 66.9, "d": 53.3, "g": 453, "ibis": true, "v": "4K30", "x": 1}, {"n": "a6400", "y": 2019, "line": "A6000", "f": "C", "mp": 24.2, "w": 120.0, "h": 66.9, "d": 59.7, "g": 403, "ibis": null, "v": "4K30", "x": 1}, {"n": "a6300", "y": 2016, "line": "A6000", "f": "C", "mp": 24.2, "w": 120.0, "h": 66.9, "d": 48.8, "g": 404, "ibis": null, "v": "4K30", "x": 1}, {"n": "a6100", "y": 2019, "line": "A6000", "f": "C", "mp": 24.2, "w": 120.0, "h": 66.9, "d": 59.4, "g": 396, "ibis": null, "v": "4K30", "x": 1}, {"n": "a6000", "y": 2014, "line": "A6000", "f": "C", "mp": 24.3, "w": 120.0, "h": 66.9, "d": 45.1, "g": 344, "ibis": null, "v": "1080p", "x": 1}, {"n": "ZV-E10", "y": 2021, "line": "ZV", "f": "C", "mp": 24.2, "w": 115.2, "h": 64.2, "d": 44.8, "g": 343, "ibis": null, "v": "4K30", "x": 1}, {"n": "ZV-E10 II", "y": 2024, "line": "ZV", "f": "C", "mp": 26.0, "w": 115.2, "h": 64.2, "d": 54.2, "g": 377, "ibis": null, "v": "4K30", "x": 1}];
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 var lsOK=lsSet("fls_test",1);
-var kits=lsGet("fls_kits",{}),customs=lsGet("fls_custom",[]),active=null,knote="",delArm=false,delTimer=null;
+function normKits(k){var o={};Object.keys(k||{}).forEach(function(n){var v=k[n];o[n]=Array.isArray(v)?{l:v,b:[]}:{l:v.l||[],b:v.b||[]}});return o}
+
+var sel=[],selB=[],crop=1.5,tab=lsGet("fls_tab","l"),bview="front",bmode="row";
+var kits=normKits(lsGet("fls_kits",{})),customs=lsGet("fls_custom",[]),active=null,knote="",delArm=false,delTimer=null;
 customs.forEach(function(c){DB.push(c.row);if(c.sz)SZ[c.row[0]+" "+c.row[1]]=c.sz});
 function lk(i){return DB[i][0]+" "+DB[i][1]}
 function idxOf(key){for(var i=0;i<DB.length;i++)if(lk(i)===key)return i;return -1}
-function selKeys(){return sel.map(lk)}
+function bodyOf(n){for(var i=0;i<BODIES.length;i++)if(BODIES[i].n===n)return BODIES[i];return null}
 function sameSet(a,b){return a.length===b.length&&a.every(function(x){return b.indexOf(x)>=0})}
-function saveKits(){if(!lsSet("fls_kits",kits))knote="Could not save: browser storage is unavailable."}
+function r1(n){return Math.round(n*10)/10}
+function vol(b){return b.w*b.h*b.d/1000}
+function kg(g){return g>=1000?(g/1000).toFixed(2)+" kg":Math.round(g)+" g"}
+
+/* ---------- theme ---------- */
+var theme=lsGet("fls_theme","auto");
+function applyTheme(){var r=document.documentElement;if(theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",theme);var lab={auto:"Auto",light:"Light",dark:"Dark"}[theme];document.querySelector("#theme .tlab").textContent=lab;$("theme").setAttribute("aria-label","Colour theme: "+lab+". Click to change.");$("theme").title="Colour theme: "+lab}
+$("theme").onclick=function(){theme={auto:"light",light:"dark",dark:"auto"}[theme];lsSet("fls_theme",theme);applyTheme()};
+
+/* ---------- tabs ---------- */
+var TABS=["l","b","k"];
+function setTab(t,focus){
+  if(TABS.indexOf(t)<0)t="l";
+  tab=t;lsSet("fls_tab",t);
+  TABS.forEach(function(x){$("p"+x).hidden=x!==t;var el=$("tab-"+x);el.setAttribute("aria-selected",x===t);el.tabIndex=x===t?0:-1;if(focus&&x===t)el.focus()});
+}
+TABS.forEach(function(x){$("tab-"+x).onclick=function(){setTab(x)}});
+document.querySelector(".tabs").addEventListener("keydown",function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();setTab(TABS[(TABS.indexOf(tab)+d+TABS.length)%TABS.length],true)}});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(!b)return;setTab(b.dataset.go);window.scrollTo(0,0)});
+
+/* ---------- lens scale (unchanged maths) ---------- */
 var MIN=8,MAX=400,VW=700,X0=24,W=636,HB=24,LH=48;
 var Z=[[1,24,"Ultra-wide","UW"],[24,35,"Wide","W"],[35,70,"Standard","Std"],[70,135,"Portrait","Port"],[135,300,"Telephoto","Tele"],[300,100000,"Super-tele","Tele+"]];
 var TC=[4,5,6,8,10,12,14,16,18,20,24,28,35,50,70,85,100,135,150,200,300,400,500,600,800,1000,1200,1500];
-var FC="#BA7517",AC="#1D9E75";
+var FC="var(--fc)",AC="var(--ac)";
 function X(f){f=Math.max(MIN,Math.min(f,MAX));return X0+(Math.log(f)-Math.log(MIN))/(Math.log(MAX)-Math.log(MIN))*W}
 function fov(f){return Math.round(2*Math.atan(43.27/(2*f))*180/Math.PI*10)/10}
-function r1(n){return Math.round(n*10)/10}
 function apt(a,b,m){return "f/"+(a===b?r1(a*m):r1(a*m)+"–"+r1(b*m))}
 function fl(d){return d[2]===d[3]?d[2]+"mm":d[2]+"–"+d[3]+"mm"}
 function assign(ex){
@@ -465,17 +747,29 @@ function assign(ex){
 function cl(c,w){return Math.max(w/2+4,Math.min(VW-w/2-4,c))}
 function lw(big,small,sz){return big.length*sz*0.56+small.length*7.8+8}
 function mk(x,y,big,small,sz,col){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+col+'"><tspan font-size="'+sz+'" font-weight="600">'+big+'</tspan><tspan font-size="14" dx="5">'+small+'</tspan></text>'}
-function init(){var b={};DB.forEach(function(d){b[d[0]]=1});var h='<option value="">All brands</option>';Object.keys(b).forEach(function(k){h+='<option>'+k+'</option>'});document.getElementById("fb").innerHTML=h}
-function list(){
-  var q=document.getElementById("q").value.toLowerCase().trim(),fb=document.getElementById("fb").value,ft=document.getElementById("ft").value,fa=+document.getElementById("fa").value,idx=[];
+
+function initFilters(){
+  var b={};DB.forEach(function(d){b[d[0]]=1});var h='<option value="">All brands</option>';
+  Object.keys(b).forEach(function(k){h+='<option>'+esc(k)+'</option>'});$("fb").innerHTML=h;
+  var l='<option value="">All series</option>';Object.keys(LINES).forEach(function(k){l+='<option value="'+k+'">'+LINES[k]+'</option>'});$("bln").innerHTML=l;
+}
+var FCH=[["≤16",0,16,"16mm and wider"],["20",17,21,"18–21mm"],["24",22,25,"22–25mm"],["28",26,30,"26–30mm"],["35",31,37,"31–37mm"],["40",38,45,"38–45mm"],["50",46,66,"46–66mm"],["85",67,95,"67–95mm"],["105",96,115,"96–115mm"],["135",116,160,"116–160mm"],["200+",161,5000,"161mm and longer"]],fsel=[];
+function fchipUI(){
+  var h='<span class="flab"><span>Focal length'+(fsel.length?' · primes at, or zooms covering, '+fsel.map(function(i){return FCH[i][0]}).join(", ")+'mm':'')+'</span>'+(fsel.length?'<button type="button" data-fc="clear">Clear</button>':'')+'</span>';
+  FCH.forEach(function(c,i){h+='<button type="button" class="fc" data-fc="'+i+'" aria-pressed="'+(fsel.indexOf(i)>=0)+'" title="'+c[3]+'">'+c[0]+'</button>'});
+  $("fchips").innerHTML=h;
+}
+function fmatch(d){if(!fsel.length)return true;return fsel.some(function(i){var c=FCH[i];return d[2]<=c[2]&&d[3]>=c[1]})}
+function listL(){
+  var q=$("q").value.toLowerCase().trim(),fb=$("fb").value,ft=$("ft").value,fa=+$("fa").value,idx=[];
   DB.forEach(function(d,i){
-    if(fb&&d[0]!==fb)return;if(ft==="p"&&d[2]!==d[3])return;if(ft==="z"&&d[2]===d[3])return;if(d[4]>fa)return;
+    if(fb&&d[0]!==fb)return;if(ft==="p"&&d[2]!==d[3])return;if(ft==="z"&&d[2]===d[3])return;if(d[4]>fa)return;if(!fmatch(d))return;
     if(q&&(d[0]+" "+d[1]).toLowerCase().indexOf(q)<0)return;idx.push(i)});
   idx.sort(function(a,b){return DB[a][2]-DB[b][2]||DB[a][3]-DB[b][3]||DB[a][4]-DB[b][4]});
-  var h="";idx.forEach(function(i){var d=DB[i];
-    h+='<button class="lr" data-i="'+i+'" aria-pressed="'+(sel.indexOf(i)>=0)+'"><span>'+d[0]+' '+d[1]+'</span><span>'+fl(d)+'</span><span>'+apt(d[4],d[5],1)+'</span></button>'});
-  document.getElementById("list").innerHTML=h||'<p class="sm" style="padding:10px;margin:0">No lenses match. Try loosening the filters.</p>';
-  document.getElementById("cnt").textContent=idx.length+" lenses shown";
+  var h="";idx.forEach(function(i){var d=DB[i],on=sel.indexOf(i)>=0;
+    h+='<button class="lr" data-i="'+i+'" aria-pressed="'+on+'"><span class="nm">'+(on?'<b class="tick">✓</b>':'')+'<i>'+esc(d[0])+'</i> '+esc(d[1])+'</span><span>'+fl(d)+'</span><span>'+apt(d[4],d[5],1)+'</span></button>'});
+  $("list").innerHTML=h||'<p class="sm" style="padding:12px;margin:0">No lenses match. Try loosening the filters.</p>';
+  $("cnt").textContent=idx.length+" lenses";
 }
 function setRange(items){
   if(!items.length){MIN=8;MAX=400;return}
@@ -483,10 +777,11 @@ function setRange(items){
   MIN=Math.max(lo-20,lo/2,4);MAX=hi+20;
   if(MAX<MIN*1.6)MAX=MIN*1.6;
 }
-function draw(){
-  var items=sel.map(function(i){var d=DB[i];return {i:i,d:d,lo:d[2],hi:d[3],aw:d[4],at:d[5],z:d[2]!==d[3],c:d[6]==="C"}}).sort(function(a,b){return a.lo-b.lo||a.hi-b.hi});
-  var fi=items.filter(function(t){return !t.c});
-  setRange(items);
+function items(){return sel.map(function(i){var d=DB[i];return {i:i,d:d,lo:d[2],hi:d[3],aw:d[4],at:d[5],z:d[2]!==d[3],c:d[6]==="C"}}).sort(function(a,b){return a.lo-b.lo||a.hi-b.hi})}
+function drawScale(){
+  var its=items(),fi=its.filter(function(t){return !t.c});
+  setRange(its);
+  $("escale").hidden=its.length>0;
   function ext(t,m,big,small,sz){
     var x1=X(t.lo*m),x2=X(t.hi*m),cx=(x1+x2)/2,w=lw(big,small,sz);
     if(!t.z){var c=cl(x1,w);return [c-w/2-4,c+w/2+4]}
@@ -495,7 +790,7 @@ function draw(){
   function tl(t){return [t.z?t.lo+"–"+t.hi:""+t.lo,apt(t.aw,t.at,1),t.z?17:22]}
   function bl(t){return [t.z?Math.round(t.lo*crop)+"–"+Math.round(t.hi*crop):""+Math.round(t.lo*crop),apt(t.aw,t.at,crop),t.z?17:22]}
   var top=assign(fi.map(function(t){var l=tl(t);return ext(t,1,l[0],l[1],l[2])}));
-  var bot=assign(items.map(function(t){var l=bl(t);return ext(t,crop,l[0],l[1],l[2])}));
+  var bot=assign(its.map(function(t){var l=bl(t);return ext(t,crop,l[0],l[1],l[2])}));
   var LT=Math.max(top.n,1),LB=Math.max(bot.n,1),ay=40+LT*LH+14,H=ay+HB+LB*LH+52,o=[];
   Z.forEach(function(z,i){
     var a0=Math.max(z[0],MIN),b0=Math.min(z[1],MAX);if(b0<=a0)return;
@@ -506,10 +801,9 @@ function draw(){
   TC.forEach(function(t){if(t<MIN||t>MAX)return;var tx=X(t);if(tx-lastTx<30)return;lastTx=tx;
     o.push('<line x1="'+tx+'" x2="'+tx+'" y1="'+(ay+2)+'" y2="'+(ay+HB)+'" stroke="var(--border-strong)"/>');
     o.push('<text x="'+(tx+2)+'" y="'+(ay+19)+'" font-size="13" fill="var(--text-muted)">'+t+'</text>')});
-  o.push('<text x="'+(VW-24)+'" y="18" text-anchor="end" font-size="13" fill="var(--text-muted)">Scale '+Math.round(MIN)+'–'+Math.round(MAX)+'mm</text>');
   o.push('<text x="'+X0+'" y="18" font-size="14" fill="var(--text-secondary)">Full frame</text>');
   o.push('<text x="'+X0+'" y="'+(H-10)+'" font-size="14" fill="var(--text-secondary)">APS-C mode (equivalent)</text>');
-  items.forEach(function(t,k){
+  its.forEach(function(t,k){
     var fa=X(t.lo),fb=X(t.hi),aa=X(t.lo*crop),ab=X(t.hi*crop),yd=ay+HB+40+bot.l[k]*LH,bl_=bl(t),w2=lw(bl_[0],bl_[1],bl_[2]);
     if(!t.c){
       var fk=fi.indexOf(t),yu=ay-HB-30-top.l[fk]*LH,tl_=tl(t),w1=lw(tl_[0],tl_[1],tl_[2]);
@@ -534,19 +828,21 @@ function draw(){
       o.push(mk(cl((aa+ab)/2,w2),yd,bl_[0],bl_[1],17,AC));
     }
   });
-  var sv=document.getElementById("sc");sv.setAttribute("viewBox","0 0 "+VW+" "+H);
-  sv.innerHTML='<title>Focal length scale</title><desc>Selected lenses plotted on a logarithmic focal length scale, full-frame above and APS-C equivalents below</desc>'+o.join("");
+  var sv=$("sc");sv.setAttribute("viewBox","0 0 "+VW+" "+H);
+  sv.innerHTML='<title>Focal length scale</title><desc>Selected lenses plotted on a logarithmic focal length scale, full frame above and APS-C equivalents below</desc>'+o.join("");
+  $("rangeNote").textContent="Scale "+Math.round(MIN)+"–"+Math.round(MAX)+"mm";
   var r="";
-  items.forEach(function(t){var d=t.d,ea=t.lo*crop,eb=t.hi*crop;
-    r+='<div class="rw"><span><b>'+d[0]+' '+d[1]+'</b>'+(t.c?'<br><span class="sm">APS-C only, auto-crops on a7C II</span>':'')+(d[0]==="Canon FD"?'<br><span class="sm">Manual lens on an FD to E adapter</span>':'')+'</span>'
+  its.forEach(function(t){var d=t.d,ea=t.lo*crop,eb=t.hi*crop,s=SZ[d[0]+" "+d[1]];
+    var sizeTxt=s?(s[3]?"~":"")+"Ø"+r1(s[0])+" × "+r1(s[1])+" mm"+(s[2]?" · "+(s[3]?"~":"")+s[2]+" g":""):"No size data";
+    r+='<div class="rw"><span><b>'+esc(d[0])+' '+esc(d[1])+'</b><br><span class="sm">'+sizeTxt+(d[0]==="Canon FD"?' · manual, on an FD to E adapter':'')+'</span></span>'
       +'<span>'+(t.z?fl(d)+'<br><span class="sm">'+r1(t.hi/t.lo)+'× zoom, '+fov(t.lo)+'–'+fov(t.hi)+'°</span>':d[2]+'mm<br><span class="sm">'+fov(t.lo)+'° view</span>')+'</span>'
       +'<span>'+apt(t.aw,t.at,1)+'<br><span class="sm">APS-C mode: '+r1(ea)+(t.z?'–'+r1(eb):'')+'mm, DoF-equiv. '+apt(t.aw,t.at,crop)+'</span></span>'
-      +'<button class="x" data-x="'+t.i+'" aria-label="Remove '+d[1]+'">×</button></div>'});
-  document.getElementById("rows").innerHTML=r||'<p class="sm" style="margin:0">Nothing selected. Tap a lens in the list above.</p>';
+      +'<button class="x" data-x="'+t.i+'" aria-label="Remove '+esc(d[1])+'">×</button></div>'});
+  $("rows").innerHTML=r||'<p class="sm" style="margin:0">Nothing selected yet.</p>';
 }
 function drawSize(){
-  var wrap=document.getElementById("szw"),svg=document.getElementById("sz");
-  var it=sel.map(function(i){var d=DB[i];return {d:d,lo:d[2],hi:d[3],z:d[2]!==d[3]}}).sort(function(a,b){return a.lo-b.lo||a.hi-b.hi});
+  var wrap=$("szw"),svg=$("sz");
+  var it=items();
   if(!it.length){wrap.hidden=true;return}
   wrap.hidden=false;
   var data=it.map(function(t){return {t:t,s:SZ[t.d[0]+" "+t.d[1]]}});
@@ -572,73 +868,328 @@ function drawSize(){
       o.push('<rect x="'+(cx-25*k)+'" y="'+(B-60*k)+'" width="'+(50*k)+'" height="'+(60*k)+'" rx="6" fill="none" stroke="var(--text-muted)" stroke-dasharray="5 4"/>');
       o.push('<text x="'+cx+'" y="'+(B-30*k+6)+'" text-anchor="middle" font-size="20" fill="var(--text-muted)">?</text>');
     }
-    o.push('<text x="'+cx+'" y="'+y1+'" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-primary)">'+nm+'</text>');
+    o.push('<text x="'+cx+'" y="'+y1+'" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-primary)">'+esc(nm)+'</text>');
     o.push('<text x="'+cx+'" y="'+(y1+17)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">'+ap+'</text>');
     o.push('<text x="'+cx+'" y="'+(y1+34)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">'+(s?(s[3]?"~":"")+"Ø"+r1(s[0])+" × "+r1(s[1])+" mm":"No size data")+'</text>');
     o.push('<text x="'+cx+'" y="'+(y1+51)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">'+(s&&s[2]?(s[3]?"~":"")+s[2]+" g"+(s[4]?" · +"+s[4]+"mm adapter":""):"")+'</text>');
     x0+=slots[i];
   });
-  var fdn=document.getElementById("szn");
-  fdn.textContent=data.some(function(x){return x.t.d[0]==="Canon FD"})?"Canon FD lenses are drawn on a 24mm FD to E adapter (FD flange 42mm minus E-mount 18mm). They are fully manual: set the aperture on the lens ring, focus by hand with peaking or magnification, and enter the focal length in the camera so SteadyShot works. Pick an adapter that explicitly supports breech-lock FD lenses.":"";
+  $("szn").textContent=data.some(function(x){return x.t.d[0]==="Canon FD"})?"Canon FD lenses are drawn on a 24mm FD to E adapter (FD flange 42mm minus E-mount 18mm). They are fully manual: set the aperture on the lens ring, focus by hand with peaking or magnification, and enter the focal length in the camera so SteadyShot works. Pick an adapter that explicitly supports breech-lock FD lenses.":"";
   svg.setAttribute("viewBox","0 0 "+total+" "+H);svg.setAttribute("width",total);svg.setAttribute("height",H);
   svg.style.maxWidth="none";svg.innerHTML=o.join("");
 }
-function all(){list();draw();drawSize();knote="";kitUI()}
-["q","fb","ft","fa"].forEach(function(id){document.getElementById(id).addEventListener(id==="q"?"input":"change",list)});
-document.getElementById("list").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i,k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else sel.push(i);all()};
-document.getElementById("rows").onclick=function(e){var b=e.target.closest("button");if(!b)return;sel.splice(sel.indexOf(+b.dataset.x),1);all()};
-document.getElementById("clr").onclick=function(){sel=[];all()};
+function statsL(){
+  var its=items(),n=its.length,h="";
+  function card(k,v,s){h+='<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'}
+  if(!n){card("Lenses","0","Nothing selected");card("Full frame","—","Pick some lenses");card("APS-C mode","—","×"+crop+" crop");card("Weight","—","Lenses only")}
+  else{
+    var lo=Math.min.apply(null,its.map(function(t){return t.lo})),hi=Math.max.apply(null,its.map(function(t){return t.hi}));
+    var pr=its.filter(function(t){return !t.z}).length,g=0,wd=0;
+    its.forEach(function(t){var s=SZ[t.d[0]+" "+t.d[1]];if(s&&s[2]){g+=s[2];wd++}});
+    card("Lenses",n,pr+" prime · "+(n-pr)+" zoom");
+    card("Full frame",lo===hi?lo+"mm":lo+"–"+hi+"mm",fov(hi)+"° to "+fov(lo)+"° view");
+    card("APS-C mode",lo===hi?Math.round(lo*crop)+"mm":Math.round(lo*crop)+"–"+Math.round(hi*crop)+"mm","×"+crop+" crop, 33MP to ~14MP");
+    card("Weight",wd?kg(g):"—",wd<n?wd+" of "+n+" have weight data":"Lenses only, no adapters");
+  }
+  $("statsL").innerHTML=h;
+}
+
+/* ---------- bodies ---------- */
+var PAL=["#b0670c","#17806a","#3b7dd8","#c4468b","#7b5ea7","#6b7280"];
+function bd(b,v){return v==="front"?[b.w,b.h]:v==="top"?[b.w,b.d]:[b.d,b.h]}
+function bdims(b){return (b.x?"~":"")+r1(b.w)+" × "+r1(b.h)+" × "+r1(b.d)+" mm"}
+function ibisTxt(b){return b.ibis===null?"None":(b.ibis===true?"Yes":b.ibis+" stops")}
+function listB(){
+  var q=$("bq").value.toLowerCase().trim(),fm=$("bf").value,ln=$("bln").value,so=$("bs").value,arr=[];
+  BODIES.forEach(function(b){
+    if(fm&&b.f!==fm)return;if(ln&&b.line!==ln)return;
+    if(q&&("sony "+b.n).toLowerCase().indexOf(q)<0)return;arr.push(b)});
+  var cmp={new:function(a,b){return b.y-a.y||a.n.localeCompare(b.n)},light:function(a,b){return a.g-b.g},small:function(a,b){return vol(a)-vol(b)},res:function(a,b){return b.mp-a.mp},name:function(a,b){return a.n.localeCompare(b.n)}}[so];
+  arr.sort(cmp);
+  var h="";arr.forEach(function(b){var on=selB.indexOf(b.n)>=0;
+    h+='<button class="lr" data-n="'+esc(b.n)+'" aria-pressed="'+on+'"><span class="nm">'+(on?'<b class="tick">✓</b>':'')+'<i>Sony</i> '+esc(b.n)+(b.mine?'<span class="mine">your camera</span>':'')+'</span><span>'+b.y+'</span><span>'+(b.x?"~":"")+b.g+' g</span></button>'});
+  $("blist").innerHTML=h||'<p class="sm" style="padding:12px;margin:0">No bodies match. Try loosening the filters.</p>';
+  $("bcnt").textContent=arr.length+" bodies";
+}
+function bShape(b,v,k,x,B,col,detail){
+  var d=bd(b,v),w=d[0]*k,h=d[1]*k,y=B-h,o=[];
+  o.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+Math.min(10,w/8)+'" fill="'+col+'" fill-opacity="'+(detail?0.10:0.05)+'" stroke="'+col+'" stroke-width="2"/>');
+  if(detail&&v==="front"){
+    var cx=x+w*0.52,cy=y+h*0.55,r=23*k;
+    o.push('<line x1="'+(x+w*0.2)+'" x2="'+(x+w*0.2)+'" y1="'+(y+h*0.14)+'" y2="'+(y+h*0.86)+'" stroke="'+col+'" stroke-opacity="0.35"/>');
+    o.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="var(--card)" stroke="'+col+'" stroke-width="1.5"/>');
+    o.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.72)+'" fill="var(--text-primary)" fill-opacity="0.10"/>');
+  }
+  return o.join("");
+}
+function sortedB(){return selB.map(bodyOf).filter(Boolean).sort(function(a,b){return vol(a)-vol(b)})}
+function drawB(){
+  var it=sortedB(),has=it.length>0;
+  $("bvis").hidden=!has;$("bempty").hidden=has;$("btw").hidden=!has;
+  if(!has)return;
+  var v=bview,over=bmode==="over",o=[],LEFT=40,TOP=16;
+  var maxH=Math.max.apply(null,it.map(function(b){return bd(b,v)[1]})),maxW=Math.max.apply(null,it.map(function(b){return bd(b,v)[0]}));
+  var k=Math.min(2.4,240/maxH),B=TOP+maxH*k,total,H;
+  var span=over?maxW*k+40:0;
+  function grid(right){
+    for(var g=25;g<=maxH;g+=25){var gy=B-g*k;
+      o.push('<line x1="'+(LEFT-6)+'" x2="'+right+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--border)" stroke-dasharray="2 4"/>');
+      o.push('<text x="'+(LEFT-10)+'" y="'+(gy+4)+'" text-anchor="end" font-size="11" fill="var(--text-muted)">'+g+'</text>')}
+    o.push('<line x1="'+(LEFT-6)+'" x2="'+right+'" y1="'+B+'" y2="'+B+'" stroke="var(--border-strong)"/>');
+    o.push('<text x="'+(LEFT-10)+'" y="'+(TOP-4)+'" text-anchor="end" font-size="11" fill="var(--text-muted)">mm</text>');
+  }
+  if(over){
+    total=LEFT+span+10;H=B+14;grid(total-10);
+    it.forEach(function(b,i){o.push(bShape(b,v,k,LEFT,B,PAL[i%PAL.length],false))});
+    $("blegend").innerHTML=it.map(function(b,i){return '<span class="lg"><i style="background:'+PAL[i%PAL.length]+'"></i><b>'+esc(b.n)+'</b> '+bdims(b)+'</span>'}).join("");
+  }else{
+    var slots=it.map(function(b){return Math.max(bd(b,v)[0]*k+28,172)});
+    total=LEFT+slots.reduce(function(a,b){return a+b},0)+10;H=B+22+3*17+14;grid(total-10);
+    var x0=LEFT;
+    it.forEach(function(b,i){
+      var d=bd(b,v),w=d[0]*k,cx=x0+slots[i]/2,y1=B+22;
+      o.push(bShape(b,v,k,cx-w/2,B,"var(--fc)",true));
+      o.push('<text x="'+cx+'" y="'+y1+'" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-primary)">'+esc(b.n)+'</text>');
+      o.push('<text x="'+cx+'" y="'+(y1+17)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">'+bdims(b)+'</text>');
+      o.push('<text x="'+cx+'" y="'+(y1+34)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">'+(b.x?"~":"")+b.g+' g · '+b.mp+' MP</text>');
+      x0+=slots[i];
+    });
+    $("blegend").innerHTML='<span>'+{front:"Front view: width × height",top:"Top view: width × depth",side:"Side view: depth × height"}[v]+'. The circle is a 46mm E-mount.</span>';
+  }
+  var svg=$("bsv");svg.setAttribute("viewBox","0 0 "+total+" "+H);svg.removeAttribute("width");svg.removeAttribute("height");svg.style.width="100%";svg.style.height="auto";svg.style.maxWidth=total+"px";svg.style.minWidth=Math.min(total,over?300:40+130*it.length)+"px";svg.style.display="block";
+  svg.innerHTML=o.join("");
+  if(over)$("blegend").insertAdjacentHTML("beforeend",'<span>'+{front:"Front view",top:"Top view",side:"Side view"}[v]+', outlines share a bottom-left corner.</span>');
+  // table
+  var minG=Math.min.apply(null,it.map(function(b){return b.g})),minV=Math.min.apply(null,it.map(vol)),maxM=Math.max.apply(null,it.map(function(b){return b.mp}));
+  var multi=it.length>1;
+  var rows=[
+    ["Announced",function(b){return b.y}],
+    ["Series",function(b){return LINES[b.line]}],
+    ["Sensor",function(b){return (b.f==="F"?"Full frame":"APS-C")+'<br><span class="sm">'+(b.f==="F"?"35.9 × 23.9":"23.5 × 15.6")+' mm · ×'+(b.f==="F"?"1.0":"1.5")+' crop</span>'}],
+    ["Resolution",function(b){return b.mp+" MP"},function(b){return multi&&b.mp===maxM}],
+    ["Size W × H × D",bdims],
+    ["Bounding volume",function(b){return Math.round(vol(b))+" cm³"},function(b){return multi&&vol(b)===minV}],
+    ["Weight",function(b){return (b.x?"~":"")+b.g+" g"},function(b){return multi&&b.g===minG}],
+    ["Stabilisation",ibisTxt],
+    ["Max video",function(b){return b.v}]
+  ];
+  var t='<thead><tr><th scope="col">Sony</th>'+it.map(function(b){return '<th scope="col">'+esc(b.n)+'<button class="x rm" data-x="'+esc(b.n)+'" aria-label="Remove '+esc(b.n)+'">×</button></th>'}).join("")+'</tr></thead><tbody>';
+  rows.forEach(function(r){t+='<tr><th scope="row">'+r[0]+'</th>'+it.map(function(b){return '<td'+(r[2]&&r[2](b)?' class="best"':'')+'>'+r[1](b)+'</td>'}).join("")+'</tr>'});
+  $("btable").innerHTML=t+'</tbody>';
+}
+function statsB(){
+  var it=sortedB(),h="";
+  function card(k,v,s){h+='<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'}
+  if(!it.length){card("Bodies","0","Nothing selected");card("Lightest","—","");card("Smallest","—","");card("Resolution","—","")}
+  else{
+    var lt=it.slice().sort(function(a,b){return a.g-b.g})[0],sm=it[0],hr=it.slice().sort(function(a,b){return b.mp-a.mp})[0];
+    var ff=it.filter(function(b){return b.f==="F"}).length;
+    card("Bodies",it.length,ff+" full frame · "+(it.length-ff)+" APS-C");
+    card("Lightest",kg(lt.g),"Sony "+esc(lt.n));
+    card("Smallest",Math.round(vol(sm))+" cm³","Sony "+esc(sm.n)+" (bounding box)");
+    card("Top resolution",hr.mp+" MP","Sony "+esc(hr.n));
+  }
+  $("statsB").innerHTML=h;
+}
+
+/* ---------- kits (lenses and bodies) ---------- */
+function curKit(){return {l:sel.map(lk),b:selB.slice()}}
+function plural(n,a,b){return n+" "+(n===1?a:b)}
+function kitCount(k){return plural(k.b.length,"body","bodies")+" · "+plural(k.l.length,"lens","lenses")}
+function kitW(k){var g=0;k.l.forEach(function(key){var s=SZ[key];if(s&&s[2])g+=s[2]});k.b.forEach(function(n){var b=bodyOf(n);if(b)g+=b.g});return g}
+function saveKits(){if(!lsSet("fls_kits",kits))knote="Could not save: browser storage is unavailable."}
+function isDirty(){if(!active||!kits[active])return false;var c=curKit(),s=kits[active];return !sameSet(c.l,s.l)||!sameSet(c.b,s.b)}
 function kitUI(){
-  var names=Object.keys(kits),h="";
-  names.forEach(function(n){h+='<button class="kc" data-n="'+n.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'" aria-pressed="'+(n===active)+'">'+n.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</button>'});
-  document.getElementById("kitchips").innerHTML=h;
-  var nk=document.getElementById("nokits");nk.hidden=names.length>0;
-  nk.textContent=lsOK?"No saved kits yet":"No saved kits yet (browser storage is off, so kits last only until you close the page)";
-  document.getElementById("kupd").disabled=!active;
-  var d=document.getElementById("kdel");d.disabled=!active;d.textContent=delArm?"Confirm delete":"Delete kit";
+  var names=Object.keys(kits).sort(function(a,b){return a.localeCompare(b)}),h="";
+  names.forEach(function(n){var k=kits[n],w=kitW(k),on=n===active;
+    h+='<button class="lr kr" data-n="'+esc(n)+'" aria-pressed="'+on+'"><span class="nm">'+(on?'<b class="tick">✓</b>':'')+esc(n)+'<br><span class="sm">'+kitCount(k)+'</span></span><span>'+(w?kg(w):"")+'</span></button>'});
+  $("klist").innerHTML=h||'<p class="sm" style="padding:12px;margin:0">No saved kits yet. Choose some lenses and bodies, give the set a name below and press Save kit.</p>';
+  if(!lsOK)$("kstore").textContent="Browser storage is turned off, so kits only last until you close this page.";
+  var dirty=isDirty(),has=sel.length+selB.length>0;
+  $("ksave").textContent=active?"Save as new":"Save kit";
+  $("kupd").disabled=!active;
+  var d=$("kdel");d.disabled=!active;d.textContent=delArm?"Confirm delete":"Delete kit";
+  $("knew").hidden=!has&&!active;
   var msg=knote;
-  if(!msg&&active&&kits[active]){var cur=selKeys().filter(function(k){return true});if(!sameSet(cur,kits[active]))msg="Unsaved changes to \u201c"+active+"\u201d. Press Update kit to keep them."}
-  document.getElementById("kmsg").textContent=msg;
+  if(!msg&&dirty)msg="Unsaved changes to \u201c"+active+"\u201d. Press Update kit to keep them.";
+  if(!msg&&!active)msg=has?"Name the current selection and save it as a kit.":"";
+  $("kmsg").textContent=msg;
+  // header dot and overview title
+  var bk=$("bk");bk.hidden=!(dirty||(!active&&has));bk.title=dirty?"Unsaved changes to "+active:"Selection not saved as a kit";
+  var st=$("kstate");
+  st.textContent=active?(dirty?"Saved kit · unsaved changes":"Saved kit"):"Not saved yet";
+  st.className="eyebrow"+(dirty||(!active&&has)?" dirty":"");
+  $("ktitle").textContent=active||"Current selection";
+  var c=curKit(),w=kitW(c);$("ksub").textContent=has?kitCount(c)+(w?" · "+kg(w)+" in total":""):"Empty";
+  $("kact").querySelector("#kcopy").hidden=!has;
 }
 function disarm(){delArm=false;clearTimeout(delTimer)}
-document.getElementById("kitchips").onclick=function(e){
+$("klist").onclick=function(e){
   var b=e.target.closest("button");if(!b)return;var n=b.dataset.n;if(!kits[n])return;
-  disarm();sel=[];var miss=0;
-  kits[n].forEach(function(k){var i=idxOf(k);if(i>=0&&sel.indexOf(i)<0)sel.push(i);else miss++});
-  active=n;document.getElementById("kn").value=n;all();
-  if(miss){knote=miss+" lens"+(miss>1?"es":"")+" in this kit could not be found and "+(miss>1?"were":"was")+" skipped.";kitUI()}
+  disarm();sel=[];selB=[];var miss=0;
+  kits[n].l.forEach(function(k){var i=idxOf(k);if(i>=0&&sel.indexOf(i)<0)sel.push(i);else miss++});
+  kits[n].b.forEach(function(k){if(bodyOf(k)&&selB.indexOf(k)<0)selB.push(k);else miss++});
+  active=n;$("kn").value=n;all();
+  knote=miss?plural(miss,"item","items")+" in this kit could not be found and "+(miss>1?"were":"was")+" skipped.":"Loaded \u201c"+n+"\u201d.";kitUI();
 };
-document.getElementById("ksave").onclick=function(){
-  disarm();var n=document.getElementById("kn").value.trim();
-  if(!n){knote="Enter a name for the kit first.";kitUI();return}
-  if(!sel.length){knote="Add at least one lens before saving a kit.";kitUI();return}
-  if(kits[n]){knote="A kit called \u201c"+n+"\u201d already exists. Select it and press Update kit, or pick another name.";kitUI();return}
-  kits[n]=selKeys();active=n;knote="";saveKits();var f=knote;knote=f||"Saved \u201c"+n+"\u201d.";kitUI();
+$("ksave").onclick=function(){
+  disarm();var n=$("kn").value.trim();
+  if(!sel.length&&!selB.length){knote="Add at least one lens or body before saving a kit.";kitUI();return}
+  if(!n||(active&&n===active)){knote=active?"Type a different name to save a copy, or press Update kit.":"Enter a name for the kit first.";kitUI();$("kn").focus();return}
+  if(kits[n]){knote="A kit called \u201c"+n+"\u201d already exists. Pick another name, or load it and press Update kit.";kitUI();return}
+  kits[n]=curKit();active=n;knote="";saveKits();knote=knote||"Saved \u201c"+n+"\u201d ("+kitCount(kits[n])+").";kitUI();
 };
-document.getElementById("kupd").onclick=function(){
+$("kupd").onclick=function(){
   disarm();if(!active)return;
-  var n=document.getElementById("kn").value.trim()||active;
-  if(!sel.length){knote="Add at least one lens, or use Delete kit to remove it.";kitUI();return}
+  var n=$("kn").value.trim()||active;
+  if(!sel.length&&!selB.length){knote="Add at least one lens or body, or use Delete kit to remove it.";kitUI();return}
   if(n!==active&&kits[n]){knote="A kit called \u201c"+n+"\u201d already exists. Choose a different name.";kitUI();return}
-  if(n!==active){delete kits[active];active=n}
-  kits[active]=selKeys();knote="";saveKits();var f=knote;knote=f||"Updated \u201c"+active+"\u201d.";kitUI();
+  var ren=n!==active,old=active;if(ren){delete kits[active];active=n}
+  kits[active]=curKit();knote="";saveKits();knote=knote||(ren?"Renamed \u201c"+old+"\u201d to \u201c"+active+"\u201d and updated it.":"Updated \u201c"+active+"\u201d.");$("kn").value=active;kitUI();
 };
-document.getElementById("kdel").onclick=function(){
+$("kdel").onclick=function(){
   if(!active)return;
-  if(!delArm){delArm=true;delTimer=setTimeout(function(){delArm=false;kitUI()},4000);knote="Press again to delete \u201c"+active+"\u201d. Your selection stays on screen.";kitUI();return}
-  disarm();var n=active;delete kits[n];active=null;document.getElementById("kn").value="";knote="";saveKits();var f=knote;knote=f||"Deleted \u201c"+n+"\u201d.";kitUI();
+  if(!delArm){delArm=true;delTimer=setTimeout(function(){delArm=false;knote="";kitUI()},4000);knote="Press again to delete \u201c"+active+"\u201d. Your selection stays on screen.";kitUI();return}
+  disarm();var n=active;delete kits[n];active=null;$("kn").value="";knote="";saveKits();knote=knote||"Deleted \u201c"+n+"\u201d.";kitUI();
+};
+$("knew").onclick=function(){disarm();sel=[];selB=[];active=null;$("kn").value="";all();knote="Selection cleared. Your saved kits are unchanged.";kitUI()};
+$("kn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();(active&&$("kn").value.trim()===active?$("kupd"):$("ksave")).click()}});
+
+/* ---------- my kit overview ---------- */
+function kBodies(){return selB.map(bodyOf).filter(Boolean).sort(function(a,b){return b.y-a.y||a.n.localeCompare(b.n)})}
+function lensG(t){var s=SZ[lk(t.i)];return s&&s[2]?s[2]:0}
+function merge(iv){iv=iv.slice().sort(function(a,b){return a[0]-b[0]});var o=[];iv.forEach(function(v){var l=o[o.length-1];if(l&&v[0]<=l[1]+1e-9)l[1]=Math.max(l[1],v[1]);else o.push([v[0],v[1]])});return o}
+function mm(v){return Math.round(v)}
+function ivTxt(iv){return iv.map(function(v){return mm(v[0])===mm(v[1])?mm(v[0]):mm(v[0])+"–"+mm(v[1])}).join(", ")+"mm"}
+function shortL(t){return t.d[0]+" "+fl(t.d)}
+function cropFL(t){return t.z?mm(t.lo*crop)+"–"+mm(t.hi*crop)+"mm":mm(t.lo*crop)+"mm"}
+function drawKit(){
+  var L=items(),Bs=kBodies(),empty=!L.length&&!Bs.length;
+  $("kempty").hidden=!empty;$("kbody").hidden=empty;
+  if(empty)return;
+  var h="";function card(k,v,s){h+='<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'}
+  var lg=0,nw=0;L.forEach(function(t){var g=lensG(t);if(g)lg+=g;else nw++});
+  var bg=Bs.reduce(function(a,b){return a+b.g},0),pr=L.filter(function(t){return !t.z}).length,ff=Bs.filter(function(b){return b.f==="F"}).length;
+  card("Bodies",Bs.length,Bs.length?ff+" full frame · "+(Bs.length-ff)+" APS\u2011C":"None chosen yet");
+  card("Lenses",L.length,L.length?pr+" prime · "+(L.length-pr)+" zoom":"None chosen yet");
+  if(L.length){
+    var lo=Math.min.apply(null,L.map(function(t){return t.lo})),hi=Math.max.apply(null,L.map(function(t){return t.hi}));
+    card("Coverage",lo===hi?lo+"mm":lo+"–"+hi+"mm","Up to "+mm(hi*crop)+"mm in APS-C mode");
+    var f=L.slice().sort(function(a,b){return a.aw-b.aw||a.lo-b.lo})[0];
+    card("Fastest","f/"+f.aw,esc(shortL(f)));
+  }
+  card("Total weight",kg(lg+bg),(Bs.length&&L.length?"Everything in the kit":Bs.length?"Bodies only":"Lenses only")+(nw?" · "+plural(nw,"lens","lenses")+" without weight data":""));
+  $("statsK").innerHTML=h;
+  $("kcw").hidden=!L.length;$("klw").hidden=!L.length;$("kbw").hidden=!Bs.length;$("kww").hidden=!(L.length&&Bs.length&&lg);
+  if(L.length){drawCov(L,Bs);drawKL(L,lg,nw)}
+  if(Bs.length)drawKB(Bs);
+  if(L.length&&Bs.length&&lg)drawKW(L,Bs);
+}
+function drawCov(L,Bs){
+  var lo=Math.min.apply(null,L.map(function(t){return t.lo})),hi=Math.max.apply(null,L.map(function(t){return t.hi}))*crop;
+  var a=lo/1.2,b=hi*1.15;if(b/a<3){var m=Math.sqrt(a*b);a=m/Math.sqrt(3);b=m*Math.sqrt(3)}
+  var la=Math.log(a),lb=Math.log(b);
+  function P(v){return (Math.log(v)-la)/(lb-la)*100}
+  function pc(v){return P(v).toFixed(2)+"%"}
+  function bar(l,r,ff){return l===r?'<i class="'+(ff?"pf":"pc")+'" style="left:'+pc(l)+'"></i>':'<i class="'+(ff?"bf":"bc")+'" style="left:'+pc(l)+';width:'+(P(r)-P(l)).toFixed(2)+'%"></i>'}
+  var FF=merge(L.map(function(t){return [t.lo,t.hi]})),CR=merge(L.map(function(t){return [t.lo*crop,t.hi*crop]}));
+  var z='';Z.forEach(function(q,i){var s=Math.max(q[0],a),e=Math.min(q[1],b);if(e<=s)return;var w=P(e)-P(s);z+='<span class="'+(i%2?"alt":"")+'" style="left:'+pc(s)+';width:'+w.toFixed(2)+'%" title="'+q[2]+'">'+(w>16?'<span class="zl">'+q[2]+'</span><span class="zs">'+q[3]+'</span>':w>7?q[3]:"")+'</span>'});
+  var o='<div class="cov"><div class="zones" aria-hidden="true">'+z+'</div>';
+  o+='<div class="crow tot"><div class="clab"><b>Whole kit</b> <span>'+ivTxt(FF)+' · APS-C mode '+ivTxt(CR)+'</span></div><div class="ctrack">'+FF.map(function(v){return bar(v[0],v[1],1)}).join("")+CR.map(function(v){return bar(v[0],v[1],0)}).join("")+'</div></div>';
+  L.forEach(function(t){
+    o+='<div class="crow"><div class="clab"><b>'+esc(shortL(t))+'</b> '+apt(t.aw,t.at,1)+' <span>· APS-C '+cropFL(t)+'</span></div><div class="ctrack">'+bar(t.lo,t.hi,1)+bar(t.lo*crop,t.hi*crop,0)+'</div></div>'});
+  var tk='',last=-99;TC.forEach(function(v){if(v<a||v>b)return;var x=P(v);if(x-last<8)return;last=x;tk+='<span style="left:'+x.toFixed(2)+'%">'+v+'</span>'});
+  o+='<div class="caxis" aria-hidden="true">'+tk+'</div></div>';
+  $("kcov").innerHTML=o;
+  // gaps
+  var ALL=merge(L.map(function(t){return [t.lo,t.hi]}).concat(L.map(function(t){return [t.lo*crop,t.hi*crop]}))),g=[];
+  for(var i=1;i<FF.length;i++){var g0=FF[i-1][1],g1=FF[i][0];if(g1/g0>1.3)g.push([g0,g1])}
+  var li=[];
+  if(!g.length)li.push(FF.length>1||L.some(function(t){return t.z})?'<b>No big gaps</b> between your lenses in full frame.':'<b>One focal length</b> in full frame, plus '+cropFL(L[0])+' in APS-C mode.');
+  g.forEach(function(v){
+    var fill=ALL.some(function(q){return q[0]<=v[0]+1e-9&&q[1]>=v[1]-1e-9});
+    var ins=L.filter(function(t){return t.hi*crop>v[0]+0.5&&t.lo*crop<v[1]-0.5});
+    li.push('<b>Gap: '+mm(v[0])+'–'+mm(v[1])+'mm</b> in full frame'+(fill?'<span class="tag ok">APS-C mode fills it</span>':ins.length?'<span class="tag">APS-C mode adds '+ins.map(function(t){return t.z?mm(Math.max(t.lo*crop,v[0]))+"–"+mm(Math.min(t.hi*crop,v[1])):mm(t.lo*crop)}).join(", ")+'mm</span>':'<span class="tag">still open</span>'));
+  });
+  li.push('<b>Reach:</b> '+mm(lo)+'mm at the wide end, '+mm(Math.max.apply(null,L.map(function(t){return t.hi})))+'mm at the long end, or '+mm(hi)+'mm in APS-C mode.');
+  var ap=Bs.filter(function(b){return b.f==="C"});
+  if(ap.length)li.push('<b>On the '+ap.map(function(b){return esc(b.n)}).join(" and ")+'</b> (APS-C), read the green bars: every lens frames like its ×1.5 equivalent.');
+  $("kgap").innerHTML=li.map(function(x){return "<li>"+x+"</li>"}).join("");
+}
+function drawKB(Bs){
+  var k=0.85,mh=Math.max.apply(null,Bs.map(function(b){return b.h}))*k,h="";
+  Bs.forEach(function(b){
+    var w=b.w*k,hh=b.h*k;
+    h+='<article class="bcard"><div class="bpic" style="height:'+(mh+4).toFixed(1)+'px"><svg width="'+(w+4).toFixed(1)+'" height="'+(hh+4).toFixed(1)+'" viewBox="0 0 '+(w+4).toFixed(1)+' '+(hh+4).toFixed(1)+'" aria-hidden="true">'+bShape(b,"front",k,2,hh+2,"var(--fc)",true)+'</svg></div>'
+      +'<div class="bhd"><div><h3>Sony '+esc(b.n)+(b.mine?'<span class="mine">your camera</span>':'')+'</h3><p class="sm">'+esc(LINES[b.line])+' · '+b.y+'</p></div><button class="x" data-xb="'+esc(b.n)+'" aria-label="Remove Sony '+esc(b.n)+' from the kit">×</button></div>'
+      +'<dl class="spec"><dt>Sensor</dt><dd>'+(b.f==="F"?"Full frame":"APS-C")+', '+b.mp+' MP'+(b.f==="F"?'<br><span class="sm">~'+Math.floor(b.mp/2.25)+' MP in APS-C mode</span>':'')+'</dd>'
+      +'<dt>Weight</dt><dd>'+(b.x?"~":"")+b.g+' g</dd><dt>Size</dt><dd>'+bdims(b)+'</dd><dt>Stabilisation</dt><dd>'+ibisTxt(b)+'</dd><dt>Video</dt><dd>'+esc(b.v)+'</dd></dl></article>'});
+  $("kbodies").innerHTML=h;
+}
+function drawKL(L,lg,nw){
+  var t='<thead><tr><th scope="col">Lens</th><th scope="col">Full frame</th><th scope="col">APS-C mode</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col"><span class="vh">Remove</span></th></tr></thead><tbody>';
+  L.forEach(function(x){var d=x.d,s=SZ[lk(x.i)];
+    t+='<tr><th scope="row"><span class="sm">'+esc(d[0])+'</span><br>'+esc(d[1])+'</th>'
+      +'<td><span class="nw">'+fl(d)+'</span> <span class="nw">'+apt(x.aw,x.at,1)+'</span><br><span class="sm">'+(x.z?fov(x.lo)+'–'+fov(x.hi):fov(x.lo))+'° view</span></td>'
+      +'<td>'+cropFL(x)+'<br><span class="sm">DoF like <span class="nw">'+apt(x.aw,x.at,crop)+'</span></span></td>'
+      +'<td>'+(s?(s[3]?"~":"")+"Ø"+r1(s[0])+" × "+r1(s[1])+" mm"+(s[4]?'<br><span class="sm">+'+s[4]+'mm adapter</span>':''):'—')+'</td>'
+      +'<td>'+(s&&s[2]?(s[3]?"~":"")+s[2]+" g":"—")+'</td>'
+      +'<td><button class="x rm" data-xl="'+x.i+'" aria-label="Remove '+esc(d[0]+" "+d[1])+' from the kit">×</button></td></tr>'});
+  t+='</tbody><tfoot><tr><th scope="row">Total</th><td></td><td></td><td></td><td>'+(lg?kg(lg):"—")+'</td><td></td></tr></tfoot>';
+  $("klens").innerHTML=t;
+  var fd=L.some(function(x){return x.d[0]==="Canon FD"});
+  $("klnote").textContent=(nw?plural(nw,"lens has","lenses have")+" no weight data, so the total leaves "+(nw>1?"them":"it")+" out. ":"")+(fd?"Canon FD lenses need an FD to E adapter (about 24mm long), which isn't in the weight. ":"")+"A ~ marks figures I couldn't check against a spec sheet.";
+}
+function drawKW(L,Bs){
+  var Lw=L.filter(lensG),all=Lw.reduce(function(a,t){return a+lensG(t)},0),ap=function(t){var s=SZ[lk(t.i)];return s&&s[3]};
+  var t='<thead><tr><th scope="col">Lens</th>'+Bs.map(function(b){return '<th scope="col">'+esc(b.n)+'<br><span class="sm" style="font-weight:400">'+(b.x?"~":"")+b.g+' g body</span></th>'}).join("")+'</tr></thead><tbody>';
+  Lw.forEach(function(x){t+='<tr><th scope="row">'+esc(shortL(x))+'<br><span class="sm">'+(ap(x)?"~":"")+lensG(x)+' g</span></th>'+Bs.map(function(b){return '<td>'+(b.x||ap(x)?"~":"")+kg(b.g+lensG(x))+'</td>'}).join("")+'</tr>'});
+  var anyAp=Lw.some(ap);if(Lw.length>1)t+='<tr class="tot"><th scope="row">All '+Lw.length+' lenses</th>'+Bs.map(function(b){return '<td>'+(b.x||anyAp?"~":"")+kg(b.g+all)+'</td>'}).join("")+'</tr>';
+  $("kwt").innerHTML=t+'</tbody>';
+}
+$("kbodies").onclick=function(e){var b=e.target.closest("button[data-xb]");if(!b)return;selB.splice(selB.indexOf(b.dataset.xb),1);all()};
+$("klens").onclick=function(e){var b=e.target.closest("button[data-xl]");if(!b)return;sel.splice(sel.indexOf(+b.dataset.xl),1);all()};
+$("kcopy").onclick=function(){
+  var L=items(),Bs=kBodies(),t=[active||"My kit"],btn=this;
+  if(Bs.length){t.push("","Bodies");Bs.forEach(function(b){t.push("- Sony "+b.n+": "+(b.f==="F"?"full frame":"APS-C")+", "+b.mp+" MP, "+(b.x?"~":"")+b.g+" g")})}
+  if(L.length){t.push("","Lenses");L.forEach(function(x){var g=lensG(x);t.push("- "+x.d[0]+" "+x.d[1]+": "+fl(x.d)+" "+apt(x.aw,x.at,1)+" (APS-C mode "+cropFL(x)+")"+(g?", "+g+" g":""))})}
+  var w=kitW(curKit());if(w)t.push("","Total weight: "+kg(w));
+  var txt=t.join("\n");
+  function done(ok){btn.textContent=ok?"Copied":"Couldn't copy";setTimeout(function(){btn.textContent="Copy as text"},1800)}
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done(ok)}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(function(){done(true)},fb);else fb();
 };
 
-document.getElementById("cb").onclick=function(){
-  var n=document.getElementById("cn").value.trim(),a=Math.round(+document.getElementById("c1").value),b=Math.round(+document.getElementById("c2").value)||a,
-  f1=+document.getElementById("c3").value,f2=+document.getElementById("c4").value||f1,s="F",er=document.getElementById("err");
+/* ---------- wiring ---------- */
+function all(){
+  listL();drawScale();drawSize();statsL();
+  listB();drawB();statsB();drawKit();
+  $("bl").textContent=sel.length;$("bb").textContent=selB.length;
+  knote="";kitUI();
+}
+$("fchips").onclick=function(e){var b=e.target.closest("button[data-fc]");if(!b)return;var v=b.dataset.fc;if(v==="clear")fsel=[];else{v=+v;var k=fsel.indexOf(v);if(k>=0)fsel.splice(k,1);else fsel.push(v)}fchipUI();listL()};
+["q","fb","ft","fa"].forEach(function(id){$(id).addEventListener(id==="q"?"input":"change",listL)});
+["bq","bf","bln","bs"].forEach(function(id){$(id).addEventListener(id==="bq"?"input":"change",listB)});
+$("list").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i,k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else sel.push(i);all()};
+$("rows").onclick=function(e){var b=e.target.closest("button");if(!b)return;sel.splice(sel.indexOf(+b.dataset.x),1);all()};
+$("clr").onclick=function(){sel=[];all()};
+$("blist").onclick=function(e){var b=e.target.closest("button");if(!b)return;var n=b.dataset.n,k=selB.indexOf(n);if(k>=0)selB.splice(k,1);else selB.push(n);all()};
+$("btable").onclick=function(e){var b=e.target.closest("button");if(!b)return;selB.splice(selB.indexOf(b.dataset.x),1);all()};
+$("bclr").onclick=function(){selB=[];all()};
+function segWire(id,attr,set){$(id).onclick=function(e){var b=e.target.closest("button");if(!b)return;set(b.dataset[attr]);Array.prototype.forEach.call($(id).children,function(c){c.setAttribute("aria-pressed",c===b)});drawB()}}
+segWire("bview","v",function(v){bview=v});segWire("bmode","m",function(m){bmode=m});
+$("cb").onclick=function(){
+  var n=$("cn").value.trim(),a=Math.round(+$("c1").value),b=Math.round(+$("c2").value)||a,
+  f1=+$("c3").value,f2=+$("c4").value||f1,s="F",er=$("err");
   if(!a||a<8||b>1000||b<a){er.textContent="Enter a valid focal length (8 to 1000mm) and make the long end at least the short end.";return}
   if(!f1||f1<0.7||f2<f1){er.textContent="Enter a max aperture, and the long-end aperture must not be wider than the short end.";return}
   er.textContent="";var nm=n||(a===b?a+"mm f/"+f1:a+"-"+b+"mm f/"+f1);DB.push(["Custom",nm,a,b,f1,f2,s]);
-  var dd=+document.getElementById("c5").value,ll=+document.getElementById("c6").value,ww=+document.getElementById("c7").value;
-  if(dd>0&&ll>0)SZ["Custom "+nm]=[dd,ll,ww>0?ww:0,0];customs.push({row:DB[DB.length-1],sz:SZ["Custom "+nm]||null});lsSet("fls_custom",customs);sel.push(DB.length-1);
-  ["cn","c1","c2","c3","c4","c5","c6","c7"].forEach(function(id){document.getElementById(id).value=""});all()};
-init();all();
+  var dd=+$("c5").value,ll=+$("c6").value,ww=+$("c7").value;
+  if(dd>0&&ll>0)SZ["Custom "+nm]=[dd,ll,ww>0?ww:0,0];
+  customs.push({row:DB[DB.length-1],sz:SZ["Custom "+nm]||null});lsSet("fls_custom",customs);sel.push(DB.length-1);
+  ["cn","c1","c2","c3","c4","c5","c6","c7"].forEach(function(id){$(id).value=""});all()};
+
+applyTheme();initFilters();fchipUI();setTab(tab);all();
 </script>
 </body>
 </html>
